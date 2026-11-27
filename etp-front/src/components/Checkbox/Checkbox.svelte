@@ -2,6 +2,7 @@
   import * as R from 'ramda';
 
   export let label = '';
+  export let srOnlyLabel = '';
   export let disabled = false;
 
   export let model;
@@ -46,13 +47,19 @@
   <label class:disabled class:font-bold={focused}>
     <span
       class="material-icons checked align-bottom text-primary"
+      aria-hidden="true"
       class:inline-block={checked}
       class:hidden={!checked}>check_box</span>
     <span
       class="material-icons unchecked align-bottom"
+      aria-hidden="true"
       class:inline-block={!checked}
       class:hidden={checked}>check_box_outline_blank</span>
-    <span class="align-middle">{label}</span>
+    <span class="align-middle" aria-hidden={srOnlyLabel ? 'true' : undefined}
+      >{label}</span>
+    {#if srOnlyLabel}
+      <span class="sr-only">{srOnlyLabel}</span>
+    {/if}
     <input
       {disabled}
       type="checkbox"
