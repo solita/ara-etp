@@ -362,7 +362,21 @@
 (t/deftest ^:eftest/synchronized do-kuukauden-laskutus-test
   (test-data-set 0)
   (smtp-test/empty-email-directory!)
-  (let [{:keys [started-at]} (with-redefs [laskutus-service/sleep-between-asiakastiedot-and-laskutustiedot 500]
+  (let [{:keys [started-at]} (with-redefs [laskutus-service/sleep-between-asiakastiedot-and-laskutustiedot 500
+                                           ;; The xlsx->pdf conversion via LibreOffice is covered by
+                                           ;; write-tasmaytysraportti-file!-test; here we only need the
+                                           ;; resulting file (with the exact expected name) for the
+                                           ;; S3 and email assertions, so skip the redundant render.
+                                           laskutus-service/write-tasmaytysraportti-file!
+                                           (fn [_tasmaytysraportti now]
+                                             (let [pdf-path (str laskutus-service/tmp-dir
+                                                                 "/tasmaytysraportti-"
+                                                                 (.format laskutus-service/time-formatter-file
+                                                                          now)
+                                                                 ".pdf")]
+                                               (io/make-parents pdf-path)
+                                               (spit pdf-path "%PDF-1.4")
+                                               (io/file pdf-path)))]
                                (laskutus-service/do-kuukauden-laskutus
                                 ts/*db*
                                 ts/*aws-s3-client*

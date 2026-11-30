@@ -15,17 +15,19 @@
 
 (t/use-fixtures :each ts/fixture)
 
-(defn test-data-set []
-  (let [paakayttaja-adds (->> (kayttaja-test-data/generate-adds 1)
-                              (map #(assoc % :rooli 2)))
-        paakayttaja-ids (kayttaja-test-data/insert! paakayttaja-adds)
-        laskuttaja-adds (->> (kayttaja-test-data/generate-adds 1)
-                             (map #(assoc % :rooli 3)))
-        laskuttaja-ids (kayttaja-test-data/insert! laskuttaja-adds)
-        laatijat (laatija-test-data/generate-and-insert! 100)]
+(defn test-data-set
+  ([] (test-data-set 100))
+  ([laatija-count]
+   (let [paakayttaja-adds (->> (kayttaja-test-data/generate-adds 1)
+                               (map #(assoc % :rooli 2)))
+         paakayttaja-ids (kayttaja-test-data/insert! paakayttaja-adds)
+         laskuttaja-adds (->> (kayttaja-test-data/generate-adds 1)
+                              (map #(assoc % :rooli 3)))
+         laskuttaja-ids (kayttaja-test-data/insert! laskuttaja-adds)
+         laatijat (laatija-test-data/generate-and-insert! laatija-count)]
     {:paakayttajat (zipmap paakayttaja-ids paakayttaja-adds)
      :laskuttajat (zipmap laskuttaja-ids laskuttaja-adds)
-     :laatijat laatijat}))
+     :laatijat laatijat})))
 
 (t/deftest upsert-new-test
   (let [{:keys [laatijat]} (test-data-set)]
@@ -77,13 +79,20 @@
                           found-not-updated)))))
 
 (t/deftest update-kayttaja-laatija!-test
-  (let [{:keys [paakayttajat laatijat]} (test-data-set)
+  ;; Loops over a representative sample of laatijas instead of all 100: the
+  ;; per-record behavior is identical, so sampling keeps every distinct
+  ;; behavior (paakayttaja admin update and laatija self-update branches, plus
+  ;; the not-updated record check) with the same operations and assertions
+  ;; per sampled record. The whoami alternates deterministically so both
+  ;; role branches are always exercised.
+  (let [{:keys [paakayttajat laatijat]} (test-data-set 12)
         paakayttaja-id (-> paakayttajat keys sort first)
         not-updated-id (-> laatijat keys sort last)
         not-updated-add (get laatijat not-updated-id)]
-    (doseq [id (-> laatijat keys sort butlast)
-            :let [whoami (rand-nth [{:rooli 2 :id paakayttaja-id}
-                                    {:rooli 0 :id id}])
+    (doseq [[idx id] (map-indexed vector (-> laatijat keys sort butlast))
+            :let [whoami (if (even? idx)
+                           {:rooli 2 :id paakayttaja-id}
+                           {:rooli 0 :id id})
                   paakayttaja? (= (:rooli whoami) 2)
                   update (-> (laatija-test-data/generate-updates 1 paakayttaja?)
                              first)
