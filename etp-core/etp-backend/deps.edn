@@ -71,11 +71,7 @@
              com.jcraft/jsch                                     {:mvn/version "0.1.55"}
              com.sun.mail/jakarta.mail                           {:mvn/version "1.6.8"}
 
-             org.apache.wss4j/wss4j-ws-security-dom              {:mvn/version "3.0.4"}
-             org.apache.wss4j/wss4j-ws-security-common           {:mvn/version "3.0.5"
-                                                                  :exclusions  [org.apache.commons/commons-lang3]}
              com.sun.xml.messaging.saaj/saaj-impl                {:mvn/version "3.0.4"}
-             org.apache.axis/axis                                {:mvn/version "1.4"}
              commons-io/commons-io                               {:mvn/version "2.20.0"}
              ;; commons-discovery is needed by some other library dynamically at runtime
              ;; related to suomi.fi-viestit implementation
@@ -102,7 +98,7 @@
              ;; httpclient5 >= 5.6.3.
              org.apache.httpcomponents.client5/httpclient5       {:mvn/version "5.6.4"}
 
-             ;; dss-utils-apache-commons, wss4j-ws-security-common and poi-ooxml contain vulnerable versions
+             ;; dss-utils-apache-commons and poi-ooxml contain vulnerable versions
              ;; that is now excluded in them since they can not be updated.
              org.apache.commons/commons-lang3                    {:mvn/version "3.18.0"}
 
@@ -110,7 +106,10 @@
              com.fasterxml.jackson.core/jackson-databind          {:mvn/version "2.21.5"}
              ;; Pinned: CVE-2026-34479 CVE-2026-49844 CVE-2026-34477
              org.apache.logging.log4j/log4j-api                   {:mvn/version "2.25.5"}}
- :aliases   {:dev      {:extra-paths ["src/test/clj"
+ ;; nvd-clojure 5.3.0 still pins Dependency-Check 12.2.0, which cannot store long NVD URLs.
+ :aliases   {:nvd      {:replace-deps {nvd-clojure/nvd-clojure {:mvn/version "5.3.0"}}
+                        :override-deps {org.owasp/dependency-check-core {:mvn/version "13.0.0"}}}
+             :dev      {:extra-paths ["src/test/clj"
                                       "src/test/resources"
                                       "src/dev/clj"]
                         :extra-deps  {integrant/repl                 {:mvn/version "0.4.0"}
