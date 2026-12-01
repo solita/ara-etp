@@ -4,6 +4,8 @@ services:
   db:
     image: postgres:15.8-alpine
     command: postgres -c 'max_connections=500'
+    tmpfs:
+      - /var/lib/postgresql/data
     volumes:
       - type: bind
         source: ./initdb
