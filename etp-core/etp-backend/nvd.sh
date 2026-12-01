@@ -8,11 +8,10 @@ if [ -z "$NVD_API_TOKEN" ]; then
   exit 1
 fi
 
-clojure -Ttools install nvd-clojure/nvd-clojure '{:mvn/version "5.3.0"}' :as nvd
 clojure \
     -J-Dclojure.main.report=stderr \
     -J-Danalyzer.ossindex.enabled=false \
-    -Tnvd nvd.task/check \
+    -T:nvd nvd.task/check \
     :classpath \""$(clojure -Spath)\"" \
     :config-filename \""nvd-config.edn\"" \
     :nvd-api '{:key "'"$NVD_API_TOKEN"'"}'
