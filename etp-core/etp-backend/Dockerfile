@@ -16,7 +16,7 @@ FROM --platform=amd64 eclipse-temurin:17.0.12_7-jre-jammy
 # LibreOffice installation
 RUN apt-get update && \
 apt-get install -y --no-install-recommends libxinerama1 libdbus-1-3 libx11-xcb1 \
-libdbus-glib-1-2 libcairo2 libcups2 libsm6 awscli jq && \
+libdbus-glib-1-2 libcairo2 libcups2 libsm6 awscli jq socat && \
 curl -L -O https://etp-build-resources.s3.eu-central-1.amazonaws.com/LibreOffice/LibreOffice_7.1.0_Linux_x86-64_deb.tar.gz && \
 tar -xzvf LibreOffice_7.1.0_Linux_x86-64_deb.tar.gz && \
 dpkg -i LibreOffice_7.1.0.3_Linux_x86-64_deb/DEBS/*.deb && \
