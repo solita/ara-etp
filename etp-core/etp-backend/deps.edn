@@ -71,9 +71,6 @@
              com.jcraft/jsch                                     {:mvn/version "0.1.55"}
              com.sun.mail/jakarta.mail                           {:mvn/version "1.6.8"}
 
-             org.apache.wss4j/wss4j-ws-security-dom              {:mvn/version "3.0.6"}
-             org.apache.wss4j/wss4j-ws-security-common           {:mvn/version "3.0.6"
-                                                                  :exclusions  [org.apache.commons/commons-lang3]}
              com.sun.xml.messaging.saaj/saaj-impl                {:mvn/version "3.0.4"}
              commons-io/commons-io                               {:mvn/version "2.20.0"}
              ;; commons-discovery is needed by some other library dynamically at runtime
@@ -101,7 +98,7 @@
              ;; httpclient5 >= 5.6.3.
              org.apache.httpcomponents.client5/httpclient5       {:mvn/version "5.6.4"}
 
-             ;; dss-utils-apache-commons, wss4j-ws-security-common and poi-ooxml contain vulnerable versions
+             ;; dss-utils-apache-commons and poi-ooxml contain vulnerable versions
              ;; that is now excluded in them since they can not be updated.
              org.apache.commons/commons-lang3                    {:mvn/version "3.18.0"}
 
