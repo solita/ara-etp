@@ -561,6 +561,35 @@
 ;; Signing process
 ;;
 
+(defn- clear-unfulfilled-ppp-aplus-vaatimukset
+  "Sets tayttaa-aplus-vaatimukset to false for PPP vaiheet that cannot reach A+:
+  the A0 marking of the PPP does not allow A+ or the e-luku of the vaihe is
+  too high. Drafts may temporarily contain unfulfilled but checked values."
+  [db energiatodistus]
+  (let [versio (:versio energiatodistus)]
+    (when-let [ppp (first (perusparannuspassi-db/find-by-energiatodistus-id
+                            db {:energiatodistus-id (:id energiatodistus)
+                                :laatija-id (:laatija-id energiatodistus)}))]
+      (let [a0-merkinta-id (-> ppp perusparannuspassi-service/db-row->ppp
+                               :passin-perustiedot :a0-merkinta-id)]
+        (doseq [vaihe-row (perusparannuspassi-db/select-perusparannuspassi-vaiheet
+                            db {:perusparannuspassi-id (:id ppp)})
+                :when (:tayttaa-aplus-vaatimukset vaihe-row)]
+          (let [vaihe (perusparannuspassi-service/db-row->ppp-vaihe vaihe-row)
+                e-luku (e-luokka-service/e-luku-from-ppp-vaihe versio energiatodistus vaihe)
+                e-luokka (when e-luku
+                           (:e-luokka (e-luokka-service/find-e-luokka
+                                        db versio
+                                        (-> energiatodistus :perustiedot :kayttotarkoitus)
+                                        (-> energiatodistus :lahtotiedot :lammitetty-nettoala)
+                                        e-luku
+                                        true
+                                        a0-merkinta-id)))]
+            (when-not (= "A+" e-luokka)
+              (perusparannuspassi-db/clear-vaihe-aplus-vaatimukset!
+                db {:perusparannuspassi-id (:id ppp)
+                    :vaihe-nro (:vaihe-nro vaihe)}))))))))
+
 (defn start-energiatodistus-signing! [db whoami id]
   (jdbc/with-db-transaction [db db]
                             (let [result (energiatodistus-db/update-energiatodistus-allekirjoituksessa!
@@ -570,6 +599,9 @@
                                   energiatodistus (find-energiatodistus db id)]
                               (if (= result 1)
                                 (do
+                                  (when (and (= 2027 (:versio energiatodistus))
+                                             (true? (:perusparannuspassi-valid energiatodistus)))
+                                    (clear-unfulfilled-ppp-aplus-vaatimukset db energiatodistus))
                                   (validate-required! db energiatodistus)
                                   (laatimisvaihe-service/validate-laatimisvaihe-for-versio! energiatodistus)
                                   (laatija-service/validate-laatija-patevyys! db (:id whoami))
