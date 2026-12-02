@@ -56,18 +56,6 @@
   export let disabled = false;
   export let validation;
   export let eTehokkuus = Maybe.None();
-
-  $: aplusPossible = Maybe.fold(
-    false,
-    raw =>
-      raw['raja-asteikko'] != null &&
-      raw['e-luku'] != null &&
-      et.canFulfillAplus(
-        et.eluokkaFromRajaAsteikko(raw['raja-asteikko'], raw['e-luku']),
-        energiatodistus.perustiedot['a0-merkinta-id']
-      ),
-    eTehokkuus
-  );
   export let whoami;
 
   $: labelLocale = LocaleUtils.label($locale);
@@ -226,7 +214,7 @@
         bind:model={energiatodistus}
         lens={R.lensPath(['perustiedot', 'tayttaa-aplus-vaatimukset'])}
         label={$_('energiatodistus.perustiedot.tayttaa-aplus-vaatimukset')}
-        disabled={disabled || !aplusPossible} />
+        {disabled} />
     </div>
   </div>
 </div>
