@@ -33,7 +33,7 @@
                (number? new-v) :number
                (boolean? new-v) :bool
                (instance? Instant new-v) :date
-               :default :other)]
+               :else :other)]
     {:modifiedby-fullname modifiedby-fullname
      :modifytime (if (and (contains? state-fields k)
                           (= type :date))
