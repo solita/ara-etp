@@ -32,6 +32,26 @@
       ])
     )(PPPUtils.energiamuodot);
 
+  const vaiheAplusPossible = (
+    eTehokkuus,
+    kertoimet,
+    nettoala,
+    vaiheEnergiamuodot,
+    a0MerkintaId
+  ) =>
+    Maybe.fold(
+      false,
+      ([rajaAsteikko, eLuku]) =>
+        ETUtils.canFulfillAplus(
+          ETUtils.eluokkaFromRajaAsteikko(rajaAsteikko, eLuku),
+          a0MerkintaId
+        ),
+      Maybe.toMaybeList([
+        R.map(R.prop('raja-asteikko'), eTehokkuus),
+        ETUtils.eluku(kertoimet, nettoala, vaiheEnergiamuodot)
+      ])
+    );
+
   /**
    * Classify a vaihe's e-luku into an e-luokka letter using raja-asteikko
    * from the energiatodistus eTehokkuus. Returns '' if data is insufficient.
@@ -135,7 +155,14 @@
         <td class="et-table--td">
           {#if !PPPUtils.isVaiheInactive(vaihe)}
             <Checkbox
-              {disabled}
+              disabled={disabled ||
+                !vaiheAplusPossible(
+                  eTehokkuus,
+                  energiamuotokertoimet,
+                  energiatodistus.lahtotiedot['lammitetty-nettoala'],
+                  etEnergiamuodotFromPppVaihe(vaihe.tulokset),
+                  perusparannuspassi['passin-perustiedot']?.['a0-merkinta-id']
+                )}
               bind:model={perusparannuspassi}
               srOnlyLabel={$_(
                 'perusparannuspassi.laskennan-tulokset.laskennallinen-ostoenergia.tayttaa-aplus-vaatimukset',
