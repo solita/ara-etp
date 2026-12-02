@@ -60,7 +60,7 @@
     {:postinumero {:label common-schema/String75}}
     {:perusparannuspassi {:id    common-schema/Key
                           :valid schema/Bool}}
-    (deep/map-values second search-fields/computed-fields)
+    (deep/map-values map? second search-fields/computed-fields)
     geo-schema/Search))
 
 (def bilingual-fields #{"energiatodistus.perustiedot.nimi"

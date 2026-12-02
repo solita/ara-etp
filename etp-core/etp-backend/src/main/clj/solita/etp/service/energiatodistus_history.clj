@@ -1,5 +1,6 @@
 (ns solita.etp.service.energiatodistus-history
   (:require [clojure.string :as str]
+            [flathead.deep :as deep]
             [flathead.flatten :as flat]
             [solita.etp.db :as db]
             [solita.etp.service.energiatodistus :as energiatodistus-service]
@@ -19,8 +20,11 @@
 
 (defn audit-row->flat-energiatodistus [audit-row]
   (->> audit-row
+       ;; nested map following the history schema, may contain vectors/lists
        db-row->energiatodistus
-       flat/sequence->map
+       ;; sequential values become maps keyed by index, so every level is a map
+       deep/sequence->map
+       ;; single-level map whose keys are the nested paths joined with "."
        (flat/tree->flat ".")))
 
 (defn audit-event [modifiedby-fullname modifytime k init-v new-v external-api?]
