@@ -102,8 +102,6 @@
              ;; that is now excluded in them since they can not be updated.
              org.apache.commons/commons-lang3                    {:mvn/version "3.18.0"}
 
-             ;; Pinned: CVE-2026-54513 CVE-2026-54515
-             com.fasterxml.jackson.core/jackson-databind          {:mvn/version "2.21.5"}
              ;; Pinned: CVE-2026-34479 CVE-2026-49844 CVE-2026-34477
              org.apache.logging.log4j/log4j-api                   {:mvn/version "2.25.5"}}
  ;; nvd-clojure 5.3.0 still pins Dependency-Check 12.2.0, which cannot store long NVD URLs.
