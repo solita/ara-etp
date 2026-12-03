@@ -559,6 +559,57 @@
                                (filter #(= :lahtotiedot.lammitetty-nettoala (:k %))))]
       (t/is (empty? nettoala-events)))))
 
+(defn- with-lammitys-toimenpiteet [energiatodistus lampot]
+  (assoc-in energiatodistus
+            [:huomiot :lammitys :toimenpide]
+            (vec (map-indexed (fn [i lampo]
+                                {:nimi-fi                    (str "Toimenpide " i)
+                                 :nimi-sv                    (str "Atgard " i)
+                                 :lampo                      lampo
+                                 :sahko                      1.0M
+                                 :jaahdytys                  1.0M
+                                 :eluvun-muutos              1.0M
+                                 :kasvihuonepaastojen-muutos 1.0M})
+                              lampot))))
+
+(t/deftest find-history-2027-huomiot-toimenpide-vector-test
+  ;; Given: an ET2027 energiatodistus with several toimenpide entries under huomiot.lammitys
+  (let [{:keys [energiatodistus-id-1 energiatodistus-add-1 laatija-ids]}
+        (test-data-set-2027)
+        laatija-id-1 (first laatija-ids)]
+    (update-energiatodistus! energiatodistus-id-1
+                             (with-lammitys-toimenpiteet energiatodistus-add-1
+                                                         [1.0M 2.0M 3.0M])
+                             laatija-id-1)
+
+    ;; When: only the middle toimenpide entry is changed
+    (update-energiatodistus! energiatodistus-id-1
+                             (with-lammitys-toimenpiteet energiatodistus-add-1
+                                                         [1.0M 9.0M 3.0M])
+                             laatija-id-1)
+
+    ;; Then: the latest flattened audit row has an indexed key for every leaf of every entry
+    (let [latest-flat (->> (service/find-audit-rows ts/*db* energiatodistus-id-1)
+                           (sort-by :modifytime)
+                           last
+                           service/audit-row->flat-energiatodistus)]
+      (t/is (not (contains? latest-flat :huomiot.lammitys.toimenpide)))
+      (t/is (== 1.0 (:huomiot.lammitys.toimenpide.0.lampo latest-flat)))
+      (t/is (== 9.0 (:huomiot.lammitys.toimenpide.1.lampo latest-flat)))
+      (t/is (== 3.0 (:huomiot.lammitys.toimenpide.2.lampo latest-flat)))
+      (t/is (= "Toimenpide 2" (:huomiot.lammitys.toimenpide.2.nimi-fi latest-flat))))
+
+    ;; Then: form history records the changed entry at its index and no vector-level key
+    (let [history (service/find-history ts/*db*
+                                        {:id laatija-id-1 :rooli 0}
+                                        energiatodistus-id-1)
+          form-history (:form-history history)
+          lampo-events (filter #(= :huomiot.lammitys.toimenpide.1.lampo (:k %))
+                               form-history)]
+      (t/is (not-any? #(= :huomiot.lammitys.toimenpide (:k %)) form-history))
+      (t/is (some #(and (== 9.0 (:new-v %)) (= :number (:type %))) lampo-events))
+      (t/is (some #(= :huomiot.lammitys.toimenpide.2.nimi-fi (:k %)) form-history)))))
+
 (t/deftest find-history-2027-no-permissions-test
   ;; Given: an ET2027 energiatodistus owned by laatija-id-2
   (let [{:keys [energiatodistus-id-2 laatija-ids]}
