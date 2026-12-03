@@ -2,9 +2,11 @@
   "Encapsulates the usage of ESIG/DSS library"
   (:require
     [clojure.java.io :as io]
+    [clojure.tools.logging :as log]
     [solita.common.time :as time]
     [solita.etp.config :as config])
   (:import (eu.europa.esig.dss.alert ExceptionOnStatusAlert)
+           (eu.europa.esig.dss.alert.exception AlertException)
            (eu.europa.esig.dss.cms CMSSignedDocument)
            (eu.europa.esig.dss.enumerations DigestAlgorithm MimeType SignatureAlgorithm SignatureLevel)
            (eu.europa.esig.dss.model DSSMessageDigest FileDocument InMemoryDocument SignatureValue)
@@ -234,16 +236,12 @@
         signed-pdf-t-level (-> service (.extendDocument signed-pdf-b-level extend-parameters))]
     (.openStream signed-pdf-t-level)))
 
-(defn t-level->lt-level
-  "Given a pdf signed to PAdES_BASELINE_T level augments it to PAdES-BASELINE_LT level.
+(defn- revocation-data-missing? [^Throwable e]
+  (and (instance? AlertException e)
+       (boolean (some-> (.getMessage e) (.contains "Revocation data is missing")))))
 
-  Arguments:
-  - `signed-t-leve-pdf`: The document to be augmented.
-
-  Returns:
-  An InputStream of the LT-level pdf."
-  [^InputStream signed-t-level-pdf-is]
-  (let [signed-t-level-pdf (InMemoryDocument. signed-t-level-pdf-is)
+(defn- t-level->lt-level-once [^bytes signed-t-level-pdf-bytes]
+  (let [signed-t-level-pdf (InMemoryDocument. signed-t-level-pdf-bytes)
         tsp-source (get-tsp-source)
         ocsp-source (get-ocsp-source)
         parameters (doto (PAdESSignatureParameters.)
@@ -259,11 +257,52 @@
         lt-level-document (-> service (.extendDocument signed-t-level-pdf parameters))]
     (.openStream lt-level-document)))
 
+(def ^:private lt-level-max-attempts 3)
+(def ^:private lt-level-retry-delay-ms 1100)
+
+(defn t-level->lt-level
+  "Given a pdf signed to PAdES_BASELINE_T level augments it to PAdES-BASELINE_LT level.
+
+  DSS requires the OCSP response's thisUpdate to be strictly after the timestamp time. Both have
+  second-level precision, so the augmentation can fail with \"Revocation data is missing\" when they
+  fall within the same second. In that case the augmentation is retried after the clock has advanced.
+
+  Arguments:
+  - `signed-t-leve-pdf`: The document to be augmented.
+
+  Returns:
+  An InputStream of the LT-level pdf."
+  [^InputStream signed-t-level-pdf-is]
+  (let [pdf-bytes (.readAllBytes signed-t-level-pdf-is)]
+    (loop [attempt 1]
+      (let [result (try
+                     (t-level->lt-level-once pdf-bytes)
+                     (catch AlertException e
+                       (cond
+                         (not (revocation-data-missing? e))
+                         (throw e)
+
+                         (< attempt lt-level-max-attempts)
+                         (do (log/warn "LT-level augmentation failed because of missing revocation data"
+                                       "(attempt" attempt "of" lt-level-max-attempts "), retrying:" (.getMessage e))
+                             ::retry)
+
+                         :else
+                         (do (log/error "LT-level augmentation failed because of missing revocation data"
+                                        "after" attempt "attempts, giving up")
+                             (throw e)))))]
+        (if (= ::retry result)
+          (do (Thread/sleep ^long lt-level-retry-delay-ms)
+              (recur (inc attempt)))
+          (do (when (> attempt 1)
+                (log/info "LT-level augmentation succeeded after" attempt "attempts"))
+              result))))))
+
 ;; External cms using digest->signature function (same what the card reader does)
 
 (defn get-parameters-for-external-cms-service
   "These parameters should produce similar results as FINEID card reader's \"cms-pades\" type signature."
-  [{:keys [signing-cert cert-chain] :as external-cms-info}]
+  [{:keys [signing-cert cert-chain]}]
   (let [^List cert-chain (ArrayList. ^Collection (->> cert-chain
                                                       (mapv pem->CertificateToken)))]
     (doto (PAdESSignatureParameters.)
@@ -287,7 +326,7 @@
 
   Returns:
   An InputStream of the LT-level pdf."
-  [^bytes digest {:keys [cert-chain signing-cert digest->signature] :as external-cms-info}]
+  [^bytes digest {:keys [digest->signature] :as external-cms-info}]
   (let [certificate-verifier (CommonCertificateVerifier.)
         signature-parameters (get-parameters-for-external-cms-service external-cms-info)
         ^DSSMessageDigest dss-digest (DSSMessageDigest. DigestAlgorithm/SHA256 digest)
