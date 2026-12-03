@@ -30,7 +30,7 @@
              (= versio 2013) energiatodistus-schema/EnergiatodistusSave2013
              (= versio 2018) energiatodistus-schema/EnergiatodistusSave2018
              (= versio 2027) energiatodistus-schema/EnergiatodistusSave2027)
-           ready-for-signing? (deep/map-values record?
+           ready-for-signing? (deep/map-values (every-pred map? (complement record?))
                                                (logic/when* xschema/maybe? :schema))))
 
 (defn sisainen-kuorma [versio id]
