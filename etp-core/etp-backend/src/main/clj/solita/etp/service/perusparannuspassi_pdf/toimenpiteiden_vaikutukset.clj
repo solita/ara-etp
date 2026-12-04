@@ -219,8 +219,6 @@
         lahtotilanne {:e-luku   (get-in energiatodistus [:tulokset :e-luku])
                       :e-luokka (get-in energiatodistus [:tulokset :e-luokka])}
         active-vaiheet (perusparannuspassi-service/active-vaiheet perusparannuspassi)
-        ;; The building fulfills A+ requirements after the last vaihe only if the last vaihe says so
-        tayttaa-a-plus-viimeisen-vaiheen-jalkeen (boolean (:tayttaa-aplus-vaatimukset (last active-vaiheet)))
          ppp-vaiheet (->> active-vaiheet
                          (map (fn [vaihe]
                                 (let [versio 2027
@@ -234,7 +232,9 @@
                                                    :e-luokka)]
                                   {:e-luku e-luku
                                    :e-luokka e-luokka}))))
-        all-vaiheet (cons lahtotilanne ppp-vaiheet)]
+        all-vaiheet (cons lahtotilanne ppp-vaiheet)
+        ;; Derived from the computed e-luokka so a stale vaihe flag cannot show A+
+        tayttaa-a-plus-viimeisen-vaiheen-jalkeen (= "A+" (:e-luokka (last ppp-vaiheet)))]
     [:div {:class "vaikutukset-box"}
      [:h3 {:class "etusivu-h3"} (l :energiatehokkuusluokan-muutos)]
      (arrow-svg all-vaiheet kieli)

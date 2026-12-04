@@ -561,15 +561,17 @@
 ;; Signing process
 ;;
 
-(defn- clear-unfulfilled-ppp-aplus-vaatimukset
+(defn- clear-unfulfilled-ppp-aplus-vaatimukset!
   "Sets tayttaa-aplus-vaatimukset to false for PPP vaiheet that cannot reach A+:
   the A0 marking of the PPP does not allow A+ or the e-luku of the vaihe is
   too high. Drafts may temporarily contain unfulfilled but checked values."
   [db energiatodistus]
   (let [versio (:versio energiatodistus)]
-    (when-let [ppp (first (perusparannuspassi-db/find-by-energiatodistus-id
+    (when-let [ppp (when (and (= 2027 versio)
+                              (true? (:perusparannuspassi-valid energiatodistus)))
+                     (first (perusparannuspassi-db/find-by-energiatodistus-id
                             db {:energiatodistus-id (:id energiatodistus)
-                                :laatija-id (:laatija-id energiatodistus)}))]
+                                :laatija-id (:laatija-id energiatodistus)})))]
       (let [a0-merkinta-id (-> ppp perusparannuspassi-service/db-row->ppp
                                :passin-perustiedot :a0-merkinta-id)]
         (doseq [vaihe-row (perusparannuspassi-db/select-perusparannuspassi-vaiheet
@@ -599,9 +601,7 @@
                                   energiatodistus (find-energiatodistus db id)]
                               (if (= result 1)
                                 (do
-                                  (when (and (= 2027 (:versio energiatodistus))
-                                             (true? (:perusparannuspassi-valid energiatodistus)))
-                                    (clear-unfulfilled-ppp-aplus-vaatimukset db energiatodistus))
+                                  (clear-unfulfilled-ppp-aplus-vaatimukset! db energiatodistus)
                                   (validate-required! db energiatodistus)
                                   (laatimisvaihe-service/validate-laatimisvaihe-for-versio! energiatodistus)
                                   (laatija-service/validate-laatija-patevyys! db (:id whoami))
