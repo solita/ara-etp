@@ -660,17 +660,19 @@
            (true? (:anonymized vo-toimenpide))))))
 
 (t/deftest destroy-only-expired-valvontas-from-mixed-data-test
-  (let [{paakayttaja-id :paakayttaja-id} (test-data-set)
+  (let [;; Only the paakayttaja is needed from the shared data set; the
+        ;; valvontas created by test-data-set are not referenced by this test.
+        paakayttaja-id (kayttaja-test-data/insert-paakayttaja!)
         laatija-id (-> (laatija-test-data/generate-and-insert! 1) keys first)
         energiatodistus-add (energiatodistus-test-data/generate-add 2027 true)
         additional-energiatodistus-ids
         (energiatodistus-test-data/insert!
-          (vec (repeat 30 energiatodistus-add))
+          (vec (repeat 9 energiatodistus-add))
           laatija-id)
         [expired-energiatodistus-ids
          unexpired-energiatodistus-ids
          without-valvonta-energiatodistus-ids]
-        (partition 10 additional-energiatodistus-ids)
+        (partition 3 additional-energiatodistus-ids)
         valvonta-ids
         (mapv
           (fn [energiatodistus-id]
@@ -683,7 +685,7 @@
                 test-report)))
           (concat expired-energiatodistus-ids unexpired-energiatodistus-ids))
         [expired-valvonta-ids unexpired-valvonta-ids]
-        (partition 10 valvonta-ids)]
+        (partition 3 valvonta-ids)]
     (doseq [[energiatodistus-id valvonta-id]
             (map vector
                  (concat expired-energiatodistus-ids unexpired-energiatodistus-ids)

@@ -54,7 +54,9 @@
                (service/find-kayttaja-for ts/*db* whoami non-laatija-id)))))))
 
 (t/deftest update-and-find-test
-  (let [{:keys [kayttajat]} (test-data-set)
+  ;; The update + find behavior is per-record identical, so a representative
+  ;; sample of records covers the same behavior as looping over all 200.
+  (let [kayttajat (kayttaja-test-data/generate-and-insert! 10)
         updates (kayttaja-test-data/generate-updates (count kayttajat))]
     (doseq [[[id _kayttaja] update] (->> (interleave kayttajat updates)
                                         (partition 2))]

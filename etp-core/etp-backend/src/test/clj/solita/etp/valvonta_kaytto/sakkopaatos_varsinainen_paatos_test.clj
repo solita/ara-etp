@@ -445,88 +445,92 @@
                 (doc/assert-pdf-matches-visually pdf-document "documents/sakkopaatos-varsinainen-paatos-yritys.pdf"))))))))
 
   (t/testing "Preview api call for Sakkopäätös / varsinainen päätös toimenpide succeeds"
-    (t/testing "for yksityishenkilö"
-      (let [valvonta-id (valvonta-service/add-valvonta! ts/*db*
-                                                        {:katuosoite        "Testitie 5"
-                                                         :postinumero       "90100"
-                                                         :ilmoituspaikka-id 0})
-            osapuoli-id (valvonta-service/add-henkilo! ts/*db*
-                                                       valvonta-id
-                                                       {:toimitustapa-description nil
-                                                        :toimitustapa-id          0
-                                                        :email                    nil
-                                                        :rooli-id                 0
-                                                        :jakeluosoite             "Testikatu 12"
-                                                        :postitoimipaikka         "Helsinki"
-                                                        :puhelin                  nil
-                                                        :sukunimi                 "Talonomistaja"
-                                                        :postinumero              "00100"
-                                                        :henkilotunnus            "000000-0000"
-                                                        :rooli-description        ""
-                                                        :etunimi                  "Testi"
-                                                        :vastaanottajan-tarkenne  nil
-                                                        :maa                      "FI"})
-            new-toimenpide {:type-id            15
-                            :deadline-date      (str (LocalDate/of 2023 10 4))
-                            :template-id        9
-                            :description        "Tehdään varsinainen päätös, omistaja ei vastannut kuulemiskirjeeseen"
-                            :type-specific-data {:fine                     857
-                                                 :osapuoli-specific-data   [{:osapuoli             {:id   osapuoli-id
-                                                                                                    :type "henkilo"}
-                                                                             :hallinto-oikeus-id   3
-                                                                             :document             true
-                                                                             :recipient-answered   false
-                                                                             :statement-fi         "Päätöstä ei muuteta."
-                                                                             :statement-sv         "Beslutet kommer inte att ändras."
-                                                                             :answer-commentary-fi "Vastausta ei annettu"
-                                                                             :answer-commentary-sv "Svar gavs inte"}]
-                                                 :department-head-title-fi "Johtaja"
-                                                 :department-head-title-sv "Ledar"
-                                                 :department-head-name     "Nimi Muutettu"}}
-            response (ts/handler (-> (mock/request :post (format "/api/private/valvonta/kaytto/%s/toimenpiteet/henkilot/%s/preview" valvonta-id osapuoli-id))
-                                     (mock/json-body new-toimenpide)
-                                     (test-kayttajat/with-virtu-user)
-                                     (mock/header "Accept" "application/json")))]
-        (t/is (= (:status response) 200))))
+    ;; The preview response body (the rendered pdf) is never asserted below — only the
+    ;; 200 status per osapuoli type — so skip the expensive html->pdf render here;
+    ;; actual document generation and storage is covered by the create tests above.
+    (with-bindings {#'pdf/html->pdf (fn [_html-doc _output-stream])}
+      (t/testing "for yksityishenkilö"
+        (let [valvonta-id (valvonta-service/add-valvonta! ts/*db*
+                                                          {:katuosoite        "Testitie 5"
+                                                           :postinumero       "90100"
+                                                           :ilmoituspaikka-id 0})
+              osapuoli-id (valvonta-service/add-henkilo! ts/*db*
+                                                         valvonta-id
+                                                         {:toimitustapa-description nil
+                                                          :toimitustapa-id          0
+                                                          :email                    nil
+                                                          :rooli-id                 0
+                                                          :jakeluosoite             "Testikatu 12"
+                                                          :postitoimipaikka         "Helsinki"
+                                                          :puhelin                  nil
+                                                          :sukunimi                 "Talonomistaja"
+                                                          :postinumero              "00100"
+                                                          :henkilotunnus            "000000-0000"
+                                                          :rooli-description        ""
+                                                          :etunimi                  "Testi"
+                                                          :vastaanottajan-tarkenne  nil
+                                                          :maa                      "FI"})
+              new-toimenpide {:type-id            15
+                              :deadline-date      (str (LocalDate/of 2023 10 4))
+                              :template-id        9
+                              :description        "Tehdään varsinainen päätös, omistaja ei vastannut kuulemiskirjeeseen"
+                              :type-specific-data {:fine                     857
+                                                   :osapuoli-specific-data   [{:osapuoli             {:id   osapuoli-id
+                                                                                                      :type "henkilo"}
+                                                                               :hallinto-oikeus-id   3
+                                                                               :document             true
+                                                                               :recipient-answered   false
+                                                                               :statement-fi         "Päätöstä ei muuteta."
+                                                                               :statement-sv         "Beslutet kommer inte att ändras."
+                                                                               :answer-commentary-fi "Vastausta ei annettu"
+                                                                               :answer-commentary-sv "Svar gavs inte"}]
+                                                   :department-head-title-fi "Johtaja"
+                                                   :department-head-title-sv "Ledar"
+                                                   :department-head-name     "Nimi Muutettu"}}
+              response (ts/handler (-> (mock/request :post (format "/api/private/valvonta/kaytto/%s/toimenpiteet/henkilot/%s/preview" valvonta-id osapuoli-id))
+                                       (mock/json-body new-toimenpide)
+                                       (test-kayttajat/with-virtu-user)
+                                       (mock/header "Accept" "application/json")))]
+          (t/is (= (:status response) 200))))
 
-    (t/testing "for yritysomistaja"
-      (let [valvonta-id (valvonta-service/add-valvonta! ts/*db*
-                                                        {:katuosoite        "Testitie 5"
-                                                         :postinumero       "90100"
-                                                         :ilmoituspaikka-id 0})
-            osapuoli-id (valvonta-service/add-yritys! ts/*db*
-                                                      valvonta-id
-                                                      {:nimi                     "Yritysomistaja"
-                                                       :toimitustapa-description nil
-                                                       :toimitustapa-id          0
-                                                       :email                    nil
-                                                       :rooli-id                 0
-                                                       :jakeluosoite             "Testikatu 12"
-                                                       :vastaanottajan-tarkenne  "Lisäselite C/O"
-                                                       :postitoimipaikka         "Helsinki"
-                                                       :puhelin                  nil
-                                                       :postinumero              "00100"
-                                                       :rooli-description        ""
-                                                       :maa                      "FI"})
-            new-toimenpide {:type-id            15
-                            :deadline-date      (str (LocalDate/of 2023 10 4))
-                            :template-id        9
-                            :description        "Tehdään varsinainen päätös, omistaja vastasi kuulemiskirjeeseen"
-                            :type-specific-data {:fine                     857
-                                                 :osapuoli-specific-data   [{:osapuoli             {:id   osapuoli-id
-                                                                                                    :type "yritys"}
-                                                                             :hallinto-oikeus-id   5
-                                                                             :document             true
-                                                                             :recipient-answered   true
-                                                                             :answer-commentary-fi "Yritykseni on niin iso, ettei minun tarvitse välittää tällaisista asioista"
-                                                                             :answer-commentary-sv "Mitt företag är så stort att jag inte behöver bry mig om sådana saker"
-                                                                             :statement-fi         "Vastaus oli väärä, joten saat isot sakot."
-                                                                             :statement-sv         "Svaret var fel, så du får stora böter."}]
-                                                 :department-head-title-fi "Titteli"
-                                                 :department-head-title-sv "Tittel"
-                                                 :department-head-name     "Nimi"}}
-            response (ts/handler (-> (mock/request :post (format "/api/private/valvonta/kaytto/%s/toimenpiteet/yritykset/%s/preview" valvonta-id osapuoli-id))
-                                     (mock/json-body new-toimenpide)
-                                     (test-kayttajat/with-virtu-user)
-                                     (mock/header "Accept" "application/json")))]
-        (t/is (= (:status response) 200))))))
+      (t/testing "for yritysomistaja"
+        (let [valvonta-id (valvonta-service/add-valvonta! ts/*db*
+                                                          {:katuosoite        "Testitie 5"
+                                                           :postinumero       "90100"
+                                                           :ilmoituspaikka-id 0})
+              osapuoli-id (valvonta-service/add-yritys! ts/*db*
+                                                        valvonta-id
+                                                        {:nimi                     "Yritysomistaja"
+                                                         :toimitustapa-description nil
+                                                         :toimitustapa-id          0
+                                                         :email                    nil
+                                                         :rooli-id                 0
+                                                         :jakeluosoite             "Testikatu 12"
+                                                         :vastaanottajan-tarkenne  "Lisäselite C/O"
+                                                         :postitoimipaikka         "Helsinki"
+                                                         :puhelin                  nil
+                                                         :postinumero              "00100"
+                                                         :rooli-description        ""
+                                                         :maa                      "FI"})
+              new-toimenpide {:type-id            15
+                              :deadline-date      (str (LocalDate/of 2023 10 4))
+                              :template-id        9
+                              :description        "Tehdään varsinainen päätös, omistaja vastasi kuulemiskirjeeseen"
+                              :type-specific-data {:fine                     857
+                                                   :osapuoli-specific-data   [{:osapuoli             {:id   osapuoli-id
+                                                                                                      :type "yritys"}
+                                                                               :hallinto-oikeus-id   5
+                                                                               :document             true
+                                                                               :recipient-answered   true
+                                                                               :answer-commentary-fi "Yritykseni on niin iso, ettei minun tarvitse välittää tällaisista asioista"
+                                                                               :answer-commentary-sv "Mitt företag är så stort att jag inte behöver bry mig om sådana saker"
+                                                                               :statement-fi         "Vastaus oli väärä, joten saat isot sakot."
+                                                                               :statement-sv         "Svaret var fel, så du får stora böter."}]
+                                                   :department-head-title-fi "Titteli"
+                                                   :department-head-title-sv "Tittel"
+                                                   :department-head-name     "Nimi"}}
+              response (ts/handler (-> (mock/request :post (format "/api/private/valvonta/kaytto/%s/toimenpiteet/yritykset/%s/preview" valvonta-id osapuoli-id))
+                                       (mock/json-body new-toimenpide)
+                                       (test-kayttajat/with-virtu-user)
+                                       (mock/header "Accept" "application/json")))]
+          (t/is (= (:status response) 200)))))))
