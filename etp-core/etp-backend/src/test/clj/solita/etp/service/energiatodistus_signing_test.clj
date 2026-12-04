@@ -13,6 +13,7 @@
     [clojure.test :as t]
     [solita.etp.test-data.laatija :as laatija-test-data]
     [solita.etp.test-data.energiatodistus :as energiatodistus-test-data]
+    [solita.etp.test-data.perusparannuspassi :as ppp-test-data]
     [solita.etp.test-timeserver]
     [solita.etp.test-system :as ts])
   (:import (java.io InputStream)
@@ -575,3 +576,41 @@ qv9qLQ9UDTgHkSPRn65MhpmqlfSqI1sdQmPUnOJX
                                                              korvaava-id "fi" "allekirjoitus-id" now)))]
         (t/is (= :invalid-replace (:type result))
               "Replaced ET without voimassaolo-paattymisaika should fail at digest time")))))
+
+;; AE-2913: tayttaa-aplus-vaatimukset is cleaned when signing starts if not fulfilled
+(defn- ppp-vaihe-aplus-after-start-signing!
+  [a0-merkinta-id ostoenergia-sahko]
+  (let [laatija-id (->> (laatija-test-data/generate-adds 1)
+                        (map #(assoc % :patevyystaso 4))
+                        (laatija-test-data/insert!)
+                        first)
+        et-id (generate-and-insert-with-laatimisvaihe! 2027 3 laatija-id)
+        ppp-id (first (ppp-test-data/insert!
+                        [(assoc-in (ppp-test-data/generate-add et-id)
+                                   [:passin-perustiedot :a0-merkinta-id] a0-merkinta-id)]
+                        {:id laatija-id :patevyystaso 4 :rooli 0}))]
+    (jdbc/execute! ts/*db*
+                   ["UPDATE perusparannuspassi_vaihe
+                     SET valid = true, tayttaa_aplus_vaatimukset = true,
+                         t$vaiheen_alku_pvm = now(),
+                         t$ostoenergian_tarve_sahko = ?,
+                         t$ostoenergian_tarve_kaukolampo = 0,
+                         t$ostoenergian_tarve_kaukojaahdytys = 0,
+                         t$ostoenergian_tarve_uusiutuvat_pat = 0,
+                         t$ostoenergian_tarve_fossiiliset_pat = 0
+                     WHERE perusparannuspassi_id = ? AND vaihe_nro = 1"
+                    ostoenergia-sahko ppp-id])
+    (energiatodistus-service/start-energiatodistus-signing!
+      (ts/db-user laatija-id) {:id laatija-id} et-id)
+    (:tayttaa_aplus_vaatimukset
+      (first (jdbc/query ts/*db* ["SELECT tayttaa_aplus_vaatimukset FROM perusparannuspassi_vaihe
+                                   WHERE perusparannuspassi_id = ? AND vaihe_nro = 1" ppp-id])))))
+
+(t/deftest signing-keeps-ppp-aplus-when-requirements-fulfilled
+  (t/is (true? (ppp-vaihe-aplus-after-start-signing! 1 0))))
+
+(t/deftest signing-clears-ppp-aplus-when-a0-merkinta-is-ei
+  (t/is (false? (ppp-vaihe-aplus-after-start-signing! 0 0))))
+
+(t/deftest signing-clears-ppp-aplus-when-e-luku-too-high
+  (t/is (false? (ppp-vaihe-aplus-after-start-signing! 1 10000000))))

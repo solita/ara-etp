@@ -386,6 +386,17 @@ export const applyEluokkaDowngrade = (
     : 'A';
 };
 
+/**
+ * Whether A+ requirements can be claimed: the raw e-luokka (before downgrade)
+ * must be A+ and the A0 marking must be one of the eligible markings.
+ */
+export const canFulfillAplus = (rawEluokka, a0MerkintaId) =>
+  rawEluokka === 'A+' &&
+  R.includes(
+    Maybe.orSome(null, R.defaultTo(Maybe.None(), a0MerkintaId)),
+    a0MerkinnatAllowingAplus
+  );
+
 const energiamuodotUntil2018 = [
   'sahko-vuosikulutus-yhteensa',
   'kaukolampo-vuosikulutus-yhteensa',

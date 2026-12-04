@@ -41,6 +41,14 @@ where
     vaihe_nro = :vaihe-nro and
     perusparannuspassi_id = :perusparannuspassi-id;
 
+-- name: clear-vaihe-aplus-vaatimukset!
+update perusparannuspassi_vaihe
+set
+    tayttaa_aplus_vaatimukset = false
+where
+    vaihe_nro = :vaihe-nro and
+    perusparannuspassi_id = :perusparannuspassi-id;
+
 -- name: select-perusparannuspassi-vaihe-toimenpide-ehdotukset
 select
     pvte.toimenpide_ehdotus_id as id,
