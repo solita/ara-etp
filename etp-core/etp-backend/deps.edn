@@ -25,7 +25,7 @@
              metosin/reitit-schema                               {:mvn/version "0.7.2"}
              fi.metosin/reitit-openapi                           {:mvn/version "0.7.2"}
              metosin/muuntaja                                    {:mvn/version "0.6.11"}
-             metosin/jsonista                                    {:mvn/version "1.0.0"}
+             metosin/jsonista                                    {:mvn/version "1.0.2"}
              metosin/schema-tools                                {:mvn/version "0.13.1"}
              webjure/jeesql                                      {:mvn/version "0.4.7"}
              clj-http/clj-http                                   {:mvn/version "3.13.1"}
@@ -102,8 +102,6 @@
              ;; that is now excluded in them since they can not be updated.
              org.apache.commons/commons-lang3                    {:mvn/version "3.18.0"}
 
-             ;; Pinned: CVE-2026-54513 CVE-2026-54515
-             com.fasterxml.jackson.core/jackson-databind          {:mvn/version "2.21.5"}
              ;; Pinned: CVE-2026-34479 CVE-2026-49844 CVE-2026-34477
              org.apache.logging.log4j/log4j-api                   {:mvn/version "2.25.5"}}
  ;; nvd-clojure 5.3.0 still pins Dependency-Check 12.2.0, which cannot store long NVD URLs.
