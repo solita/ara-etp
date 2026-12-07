@@ -40,7 +40,7 @@ sub {
 }
 
 .page-border-container {
-    background-color: #2a3b49;
+    background-color: #263040;
     height: 277mm;
     width: 100%;
     padding: 2.5mm;
@@ -49,7 +49,7 @@ sub {
 
 .toimenpide-ehdotukset h1 {
     background-color: white;
-    color: #23323e;
+    color: #263040;
     height: auto;
     padding: 0px 5mm;
     font-size: 20px;
@@ -61,7 +61,7 @@ sub {
 
 .toimenpide-ehdotukset h4 {
     background-color: white;
-    color: #23323e;
+    color: #263040;
     height: auto;
     font-size: 15px;
     text-align: left;
@@ -74,6 +74,7 @@ sub {
 }
 
 .toimenpide-ehdotukset p {
+    color: #231f20;
     margin: 1mm 0;
 }
 
@@ -90,7 +91,7 @@ sub {
 }
 
 .toimenpide-ehdotukset .toimenpide-huomiot-teksti {
-    color: #23323e;
+    color: #263040;
     line-height: 1.0;
 }
 
@@ -135,12 +136,12 @@ sub {
 .toimenpide-ehdotukset dd {
     display: table-cell;
     padding: 1px 7px 1px 5px;
-    border-bottom: 1px solid #bdc6cc;
+    border-bottom: 1px solid #c5ccd6;
 }
 
 .toimenpide-ehdotukset dt {
     font-weight: bold;
-    background-color: #2a3b49;
+    background-color: #263040;
     color: white;
     text-align: center;
 }
@@ -164,14 +165,14 @@ sub {
 }
 
 .toimenpide-ehdotukset table th.header-text {
-    color: #2a3b49;
+    color: #263040;
     font-weight: bold;
     padding: 0;
     margin: 0;
 }
 
 .toimenpide-ehdotukset table th.header-unit {
-    color: #2a3b49;
+    color: #263040;
     font-weight: normal;
     padding: 0 0 1mm 0;
     margin: 0;
@@ -183,25 +184,25 @@ sub {
 }
 
 .toimenpide-ehdotukset table td {
-    border: 0.4px solid #bdc6cc;
+    border: 0.4px solid #c5ccd6;
     line-height: 1;
     border-right: none;
     text-align: center;
 }
 
 .toimenpide-ehdotukset table td:first-child {
-    background-color: #23323e;
+    background-color: #263040;
     color: white;
     font-weight: bold;
     text-align: center;
     width: 15px;
     padding: 3px 5px 3px 3px;
-    border-bottom: 1px solid #bdc6cc;
+    border-bottom: 1px solid #c5ccd6;
 }
 
 .toimenpide-ehdotukset .label {
     font-weight: bold;
-    color: #23323e;
+    color: #263040;
     text-align: left;
     white-space: nowrap;
     margin: 5px 5px 5px 0px;
@@ -224,7 +225,7 @@ sub {
     left: 0;
     right: 0;
     font-size: 12pt;
-    color: #2a3b49;
+    color: #263040;
     text-align: center;
     font-family: carlito, sans-serif;
 }
@@ -262,7 +263,7 @@ h1 {
 h2 {
     font-size: 14pt;
     text-transform: uppercase;
-    color: #2a3b49;
+    color: #263040;
     text-align: center;
     letter-spacing: 0.03em;
     margin-top: 0mm;
@@ -272,7 +273,7 @@ h2 {
 h2.top-of-page {
     font-size: 20px;
     text-transform: uppercase;
-    color: #2a3b49;
+    color: #263040;
     text-align: center;
     font-weight: bold;
     letter-spacing: 0.03em;
@@ -280,7 +281,7 @@ h2.top-of-page {
 }
 
 h3 {
-    background-color: #2a3b49;
+    background-color: #263040;
     color: white;
     padding: 1px 4px;
     font-weight: normal;
@@ -292,12 +293,12 @@ h3 {
 
 dt {
     font-weight: bold;
-    color: #23323e;
+    color: #263040;
 }
 
 strong {
     font-weight: bold;
-    color: #23323e;
+    color: #263040;
 }
 
 dl {
@@ -331,21 +332,21 @@ table.common-table {
 
 table.common-table thead > tr > th {
     font-weight: bold;
-    color: #23323e;
+    color: #263040;
     text-align: center;
     vertical-align: bottom;
 }
 
 table.common-table tbody th {
-    border: 0.4px solid #ced4dd;
+    border: 0.4px solid #c5ccd6;
     border-left: none;
     text-align: left;
     font-weight: normal;
-    color: #2a3b49;
+    color: #263040;
 }
 
 table.common-table td {
-    border: 0.4px solid #ced4dd;
+    border: 0.4px solid #c5ccd6;
     text-align: center;
 }
 
@@ -371,7 +372,7 @@ table.common-table td:last-child {
 }
 
 .etusivu-yleistiedot dl dt {
-    color: #23323e;
+    color: #263040;
     white-space: nowrap;
     width: 35%;
     padding-right: 30px;
@@ -423,11 +424,11 @@ div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 
 .etusivu-ostoenergia th,
 .etusivu-ostoenergia td {
-    border: 0.4px solid #bdc6cc;
+    border: 0.4px solid #c5ccd6;
     padding: 1px 1px;
     font-weight: normal;
     text-align: center;
-    color: #23323e;
+    color: #263040;
 }
 
 .etusivu-ostoenergia thead th {
@@ -495,7 +496,7 @@ div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 }
 
 .etusivu-ostoenergia dl dt {
-    color: #23323e;
+    color: #263040;
     font-weight: bold;
     white-space: nowrap;
     width: 65%;
@@ -513,14 +514,14 @@ div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 
 .etusivu-ostoenergia .value {
     display: inline-block;
-    color: black;
+    color: #231f20;
     text-align: right;
     width: 20mm;
 }
 
 .etusivu-ostoenergia .unit {
     display: inline-block;
-    color: #2a3b49;
+    color: #263040;
     text-align: left;
 }
 
@@ -534,19 +535,19 @@ div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 }
 
 .etusivu-eluku .value {
-    color: #2a3b49;
+    color: #263040;
 }
 
 .etusivu-eluku .label {
     font-weight: bold;
-    color: #23323e;
+    color: #263040;
     text-align: left;
     white-space: nowrap;
     padding: 0px 3px 0px 0px;
 }
 
 .etusivu-grafiikka-otsikko {
-    color: #23323e;
+    color: #263040;
     font-weight: bold;
     padding: 0px 5px 5px 0px;
 }
@@ -620,12 +621,12 @@ div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 .koontisivu #toteutunut-energia-info {
     margin-top: 2mm;
     padding: 1mm;
-    background-color: #f3f4f7;
+    background-color: #f0f2f4;
 }
 
 .koontisivu #toteutunut-energia-info p {
     margin: 0;
-    color: #2a3b49;
+    color: #263040;
 }
 .koontisivu #koontisivu-keskeiset-toimenpiteet-section {
     height: 91mm;
@@ -637,6 +638,7 @@ div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 
 .koontisivu #koontisivu-keskeiset-toimenpiteet {
     height: 62mm;
+    color: #263040;
 }
 
 .koontisivu #koontisivu-havaintokaynti-tyokalu {
@@ -656,7 +658,7 @@ div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 }
 
 .koontisivu #koontisivu-tyokalu {
-    color: #2a3b49;
+    color: #263040;
 }
 
 .koontisivu #koontisivu-laatijan-tiedot {
@@ -702,7 +704,7 @@ div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 
 .lahtotiedot-content {
     line-height: 1.2;
-    color: #23323e;
+    color: #263040;
     font-family: carlito, sans-serif;
 }
 
@@ -729,13 +731,13 @@ div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 .lahtotiedot-label {
     display: inline;
     font-weight: bold;
-    color: #23323e;
+    color: #263040;
     margin-right: 6px;
     white-space: nowrap;
 }
 
 .lahtotiedot-value {
-    color: black;
+    color: #231f20;
     display: inline;
     margin-right: 3mm;
     margin-left: 3mm;
@@ -743,7 +745,7 @@ div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 
 .lahtotiedot-unit {
     display: inline;
-    color: #23323e;
+    color: #263040;
     margin-left: 4px;
     white-space: nowrap;
 }
@@ -778,13 +780,13 @@ div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 }
 
 .lahtotiedot-table th {
-    color: #23323e;
+    color: #263040;
     border: none;
 }
 
 .lahtotiedot-table td {
-    color: black;
-    border: 0.6px solid #ced4dd;
+    color: #231f20;
+    border: 0.6px solid #c5ccd6;
     width: 127px;
 }
 
@@ -795,7 +797,7 @@ div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 .lahtotiedot-table th:first-child,
 .lahtotiedot-table td:first-child {
     text-align: left;
-    color: #23323e;
+    color: #263040;
     border-left: none;
 }
 
@@ -812,14 +814,14 @@ div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 
 .lahtotiedot-th {
     font-weight: bold;
-    color: #2a3b49;
+    color: #263040;
     text-align: center;
     white-space: pre-wrap;
 }
 
 .lahtotiedot-th-sub {
     font-weight: 200;
-    color: #2a3b49;
+    color: #263040;
 }
 
 .lahtotiedot-table .num {
@@ -832,7 +834,7 @@ div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 }
 
 .lahtotiedot-td-label {
-    color: #2a3b49;
+    color: #263040;
     font-weight: bold;
     white-space: nowrap;
 }
@@ -850,7 +852,7 @@ div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 .lahtotiedot-3col-table col:first-child { width: 50% }
 
 .lisamerkintoja-separator {
-    background-color: #23323e;
+    background-color: #263040;
     padding: 12px;
     margin-top: 5px;
     margin-bottom: 10px;
@@ -891,7 +893,7 @@ div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 .lisamerkintoja-teksti {
     font-size: 16px;
     line-height: 1.1;
-    color: #2a3b49;
+    color: #263040;
     margin-bottom: 10px;
 }
 
@@ -909,6 +911,10 @@ div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
     bottom: 0;
 }
 
+.lisatietoja p {
+    color: #231f20;
+}
+
 /* =====================================================
    Tulokset (E-luvun laskennan tulokset) page styles
    ===================================================== */
@@ -924,7 +930,7 @@ div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 }
 
 .tulokset-eluku-banner {
-    background-color: #2a3b49;
+    background-color: #263040;
     color: white;
     padding: 2px 8px;
     font-weight: bold;
@@ -945,7 +951,7 @@ div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 
 .tulokset-content {
     line-height: 1.2;
-    color: #23323e;
+    color: #263040;
     font-family: carlito, sans-serif;
 }
 
@@ -972,18 +978,18 @@ div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 }
 
 .tulokset-table th {
-    color: #23323e;
+    color: #263040;
     border: none;
 }
 
 span.tulokset-th-unit {
     font-weight: 400;
-    color: #23323e;
+    color: #263040;
 }
 
 .tulokset-table td {
-    color: black;
-    border: 0.6px solid #ced4dd;
+    color: #231f20;
+    border: 0.6px solid #c5ccd6;
 }
 
 .tulokset-table td.without-border {
@@ -993,7 +999,7 @@ span.tulokset-th-unit {
 .tulokset-table th:first-child,
 .tulokset-table td:first-child {
     text-align: left;
-    color: #2a3b49;
+    color: #263040;
     border-left: none;
 }
 
@@ -1010,14 +1016,14 @@ span.tulokset-th-unit {
 
 .tulokset-th {
     font-weight: bold;
-    color: #23323e;
+    color: #263040;
     text-align: center;
     white-space: pre-wrap;
 }
 
 .tulokset-th-sub {
     font-weight: 400;
-    color: #23323e;
+    color: #263040;
 }
 
 .tulokset-table .num {
@@ -1072,7 +1078,7 @@ span.tulokset-th-unit {
 }
 
 .is-metatiedot dl dt {
-    color: #2a3b49;
+    color: #263040;
     font-weight: bold;
     white-space: nowrap;
     width: 1px;
@@ -1081,10 +1087,11 @@ span.tulokset-th-unit {
 
 .is-metatiedot dl dd {
     background-color: white;
+    color: #231f20;
 }
 
 .is-separator {
-    background-color: #2a3b49;
+    background-color: #263040;
     padding: 12px;
     margin-top: 8px;
     margin-bottom: 15px;
@@ -1102,6 +1109,10 @@ span.tulokset-th-unit {
     line-height: 1.05;
 }
 
+.ilmastoselvitys p {
+    color: #231f20;
+}
+
 .ilmastoselvitys table {
     width: 100%;
     border-collapse: collapse;
@@ -1116,12 +1127,12 @@ span.tulokset-th-unit {
 
 .ilmastoselvitys th,
 .ilmastoselvitys td {
-    border: 0.6px solid #ced4dd;
+    border: 0.6px solid #c5ccd6;
     padding: 2px 3px;
     font-weight: normal;
     text-align: center;
     line-height: 1.05;
-    color: #2a3b49;
+    color: #263040;
 }
 
 .ilmastoselvitys table tbody td:first-child {
@@ -1131,7 +1142,7 @@ span.tulokset-th-unit {
 .ilmastoselvitys th:first-child,
 .ilmastoselvitys td:first-child {
     border-left: none;
-    border-right: 1px solid #ced4dd;
+    border-right: 1px solid #c5ccd6;
     font-weight: bold;
     text-align: left;
     width: 17%;
@@ -1161,7 +1172,7 @@ span.tulokset-th-unit {
 }
 
 .ilmastoselvitys .is-gwp-selite {
-    color: #2a3b49;
+    color: #263040;
     position: absolute;
     bottom: 19.9mm;
     left: 7mm;
