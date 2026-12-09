@@ -362,33 +362,33 @@ table.common-table td:last-child {
     height: 58mm;
 }
 
-.etusivu-yleistiedot dl {
+#etusivu-yleistiedot dl {
     margin: 0px 5px 5px 0px;
 }
 
-.etusivu-yleistiedot dl dt,
-.etusivu-yleistiedot dl dd {
+#etusivu-yleistiedot dl dt,
+#etusivu-yleistiedot dl dd {
     padding: 2px;
 }
 
-.etusivu-yleistiedot dl dt {
+#etusivu-yleistiedot dl dt {
     color: #263040;
     white-space: nowrap;
     width: 35%;
     padding-right: 30px;
 }
 
-div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-row > div {
+div#etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-row > div {
     display: table-cell;
     width: 35%;
     vertical-align: top;
 }
 
-div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-row > div:last-child {
+div#etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-row > div:last-child {
     width: 55%;
 }
 
-div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-row > div > dd {
+div#etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-row > div > dd {
     display: inline-block;
     width: auto;
     padding-left: 4px !important;
@@ -397,7 +397,7 @@ div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
     margin-left: 0;
 }
 
-div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-row > div > dt {
+div#etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-row > div > dt {
     display: inline-block;
     width: auto;
     white-space: nowrap;
