@@ -302,6 +302,7 @@
 (def et-pdf-localization
   {:fi {:kylla                                      "Kyllä"
         :ei                                         "Ei"
+        :no-selection                               "Ei valintaa"
         :energiatodistus                            "Energiatodistus"
         :energiatodistus-2027-subtitle              "Vuoden 2027 lainsäädännön mukainen energiatodistus"
         :rakennuksen-nimi-ja-osoite                 "Rakennuksen nimi ja osoite"
@@ -522,6 +523,7 @@
 
    :sv {:kylla                                      "Ja"
         :ei                                         "Nej"
+        :no-selection                               "Inget val"
         :energiatodistus                            "Energicertifikat"
         :rakennuksen-nimi-ja-osoite                 "Rakennuksen nimi ja osoite (sv)"
         :energiatodistus-2027-subtitle              "Energicertifikat i enlighet med 2027 års lagstiftning"

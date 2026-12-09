@@ -44,6 +44,7 @@
        (-> energiatodistus
            (get-in [:perustiedot :kayttotarkoitus])
            (loc/et-perustiedot-kayttotarkoitus->description alakayttotarkoitukset kieli)
+           (or (l :no-selection))
            h)]]
      [:div
       [:dt (str (l :energiatodistuksen-tunnus) ":")]
