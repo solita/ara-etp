@@ -83,13 +83,13 @@
                   :content
                   [:div
                    (page-header (l :energiatodistus) (l :energiatodistus-2027-subtitle))
-                   [:div {:class "page-section"}
+                   [:div {:class "page-section" :id "etusivu-yleistiedot"}
                     (et-etusivu-yleistiedot/et-etusivu-yleistiedot params)]
-                   [:div {:class "page-section"}
+                   [:div {:class "page-section" :id "etusivu-grafiikka-eluku-section"}
                     [:div {:class "etusivu-grafiikka-eluku-section"}
                      (et-etusivu-grafiikka/et-etusivu-grafiikka params)
                      (et-etusivu-eluku/et-etusivu-eluku-teksti params)]]
-                   [:div {:class "page-section"}
+                   [:div {:class "page-section" :id "etusivu-ostoenergia-section"}
                     [:div {:class "etusivu-ostoenergia-section"}
                      (et-laskennallinen-ostoenergia/ostoenergia params)
                      (et-laskennallinen-ostoenergia/ostoenergia-tiedot params)]]]}

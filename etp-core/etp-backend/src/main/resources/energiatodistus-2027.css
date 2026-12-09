@@ -231,7 +231,7 @@ sub {
 }
 
 .page-header {
-    height: 80px;
+    height: 20.00mm;
     width: 100%;
 
     margin: 0;
@@ -358,8 +358,8 @@ table.common-table td:last-child {
     display: none;
 }
 
-.etusivu-yleistiedot {
-    height: 57mm;
+#etusivu-yleistiedot {
+    height: 58mm;
 }
 
 .etusivu-yleistiedot dl {
@@ -406,12 +406,12 @@ div.etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
     padding-top: 2px !important;
 }
 
-.etusivu-grafiikka-eluku-section {
-    height: 123.5mm;
+#etusivu-grafiikka-eluku-section {
+    height: 126mm;
 }
 
-.etusivu-ostoenergia-section {
-    height: 56mm;
+#etusivu-ostoenergia-section {
+    height: 63mm;
 }
 
 .etusivu-ostoenergia table {
