@@ -335,7 +335,7 @@
                                                      vaatimukset, on A-luokkaa 20 % energiatehokkaampi ja tuottaa\n
                                                      uusiutuvaa energiaa yli oman tarpeensa."
         :a0luokka-otsikko                           "Päästötön rakennus, A0"
-        :a0luokka-teksti                            "E-lukuvaatimuksen lisäksi paikan päällä tuotettu energia on fossiilivapaata ja rakennus kykenee\n
+        :a0luokka-teksti                            "E-lukuvaatimuksen lisäksi rakennus ei aiheuta fossiilisten polttoaineiden hiilidioksidipäästöjä paikan päällä ja kykenee\n
                                                     reagoimaan ulkoisiin signaaleihin mukauttaen energiankäyttöään, tuotantoaan ja varastointiaan."
         :a0-merkinta-ei-teksti                     "Rakennus ei täytä päästöttömälle rakennukselle asetettuja vaatimuksia"
         :a0-merkinta-a0-teksti                     "Rakennus täyttää uuden päästöttömän rakennuksen vaatimukset, A0"
@@ -346,7 +346,7 @@
                                                     Vakioituun käyttöön perustuva laskenta huomioi lämmitys-, ilmanvaihto- ja jäähdytysjärjestelmät sekä\n
                                                     kuluttajalaitteet ja valaistuksen. Vakioitu käyttö mahdollistaa\n
                                                     rakennusten E-lukujen vertailun, muttei vertailua toteutuneeseen\n
-                                                    kulutukseen"
+                                                    kulutukseen."
         :lahtotiedot-title                          "E-luvun laskennan lähtötiedot"
         :lahtotiedot-rakennusvaippa                 "Rakennusvaippa"
         :lahtotiedot-ilmanvuotoluku                 "Ilmanvuotoluku q"
@@ -556,7 +556,7 @@
                                                      vaatimukset, on A-luokkaa 20 % energiatehokkaampi ja tuottaa\n
                                                      uusiutuvaa energiaa yli oman tarpeensa. (sv)"
         :a0luokka-otsikko                           "Päästötön rakennus, A0 (sv)"
-        :a0luokka-teksti                            "E-lukuvaatimuksen lisäksi paikan päällä tuotettu energia on fossiilivapaata ja rakennus kykenee\n
+        :a0luokka-teksti                            "E-lukuvaatimuksen lisäksi rakennus ei aiheuta fossiilisten polttoaineiden hiilidioksidipäästöjä paikan päällä ja kykenee\n
                                                      reagoimaan ulkoisiin signaaleihin mukauttaen energiankäyttöään, tuotantoaan ja varastointiaan. (sv)"
         :a0-merkinta-ei-teksti                     "Rakennus ei täytä päästöttömälle rakennukselle asetettuja vaatimuksia (sv)"
         :a0-merkinta-a0-teksti                     "Rakennus täyttää uuden päästöttömän rakennuksen vaatimukset, A0 (sv)"
@@ -567,7 +567,7 @@
                                                      Vakioituun käyttöön perustuva laskenta huomioi lämmitys-, ilmanvaihto- ja jäähdytysjärjestelmät sekä\n
                                                      kuluttajalaitteet ja valaistuksen. Vakioitu käyttö mahdollistaa\n
                                                      rakennusten E-lukujen vertailun, muttei vertailua toteutuneeseen\n
-                                                     kulutukseen (sv)"
+                                                     kulutukseen. (sv)"
         :lahtotiedot-title                          "E-talets beräkningsgrunddata"
         :lahtotiedot-rakennusvaippa                 "Byggnadsskal"
         :lahtotiedot-ilmanvuotoluku                 "Luftläckagetal q"
