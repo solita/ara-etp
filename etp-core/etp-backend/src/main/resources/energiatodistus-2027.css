@@ -534,6 +534,16 @@ div#etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
     padding: 10px 0px 0px 0px;
 }
 
+.etusivu-eluku dl {
+    margin: 0;
+}
+
+.etusivu-eluku dt,
+.etusivu-eluku dd {
+    display: inline;
+    margin: 0;
+}
+
 .etusivu-eluku .a0-merkinta {
     margin-bottom: 5px;
 }

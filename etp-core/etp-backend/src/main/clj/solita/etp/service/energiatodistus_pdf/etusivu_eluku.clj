@@ -3,10 +3,10 @@
     [solita.etp.service.localization :as loc]))
 
 (defn- description-list [key-vals]
-  (into [:div]
+  (into [:dl]
         (mapv #(vec [:div {:class "row"}
-                     [:span {:class "label"} (str (:dt %) ":")]
-                     [:span {:class "value"} (:dd %)]]) key-vals)))
+                     [:dt {:class "label"} (str (:dt %) ":")]
+                     [:dd {:class "value"} (:dd %)]]) key-vals)))
 
 (defn- a0-merkinta-teksti [l a0-merkinta-id]
   (when-let [localization-key
