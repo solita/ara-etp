@@ -221,7 +221,7 @@ sub {
 
 .page-footer {
     position: absolute;
-    bottom: 6mm;
+    bottom: 7mm;
     left: 0;
     right: 0;
     font-size: 12pt;
@@ -362,13 +362,17 @@ table.common-table td:last-child {
     height: 58mm;
 }
 
+#etusivu-yleistiedot .two-lines {
+    height: 42.375px;
+}
+
 #etusivu-yleistiedot dl {
     margin: 0px 5px 5px 0px;
 }
 
 #etusivu-yleistiedot dl dt,
 #etusivu-yleistiedot dl dd {
-    padding: 2px;
+    padding: 1px 2px;
 }
 
 #etusivu-yleistiedot dl dt {
@@ -425,7 +429,7 @@ div#etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 .etusivu-ostoenergia th,
 .etusivu-ostoenergia td {
     border: 0.4px solid #c5ccd6;
-    padding: 1px 1px;
+    padding: 3px 1px;
     font-weight: normal;
     text-align: center;
     color: #263040;

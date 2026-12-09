@@ -40,10 +40,11 @@
       [:dd (get-in energiatodistus [:perustiedot :valmistumisvuosi])]]
      [:div
       [:dt (str (l :rakennuksen-kayttotarkoitusluokka) ":")]
-      [:dd (-> energiatodistus
-               (get-in [:perustiedot :kayttotarkoitus])
-               (loc/et-perustiedot-kayttotarkoitus->description alakayttotarkoitukset kieli)
-               h)]]
+      [:dd {:class "two-lines"}
+       (-> energiatodistus
+           (get-in [:perustiedot :kayttotarkoitus])
+           (loc/et-perustiedot-kayttotarkoitus->description alakayttotarkoitukset kieli)
+           h)]]
      [:div
       [:dt (str (l :energiatodistuksen-tunnus) ":")]
       [:dd (:id energiatodistus)]]
