@@ -60,7 +60,7 @@
             (let [[prev _] (get raja-asteikko (dec idx))]
               [letter
                (if prev
-                 (str (inc prev) "-" value)
+                 (str (inc prev) "–" value)
                  (str "&lt; " value))]))
           raja-asteikko)))
 
