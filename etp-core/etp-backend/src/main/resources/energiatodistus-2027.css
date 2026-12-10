@@ -600,7 +600,9 @@ div#etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 }
 
 .koontisivu #koontisivu-lammonjakojarjestelma-lampotilajousto-value {
-    vertical-align: bottom;
+    vertical-align: middle;
+    text-align: left;
+    width: 15mm;
 }
 
 .koontisivu #koontisivu-suuruudet div {
@@ -613,10 +615,6 @@ div#etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 
 .koontisivu dl.table-description-list.koontisivu-lammitys-compact dt {
     width: 23%;
-}
-
-.koontisivu #koontisivu-lammonjakojarjestelma {
-    width: 177mm;
 }
 
 .koontisivu #lammonjako-lampotilajousto {
