@@ -98,7 +98,7 @@
    301])
 
 (defn e-luokka-indicator
-  [{:keys [e-luokka e-luku arrows pdf-localization]}]
+  [{:keys [e-luokka e-luku arrows]}]
   (let [row-height (+ arrow-height arrow-spacing)
         arrow-index (first (keep-indexed (fn [i a] (when (= (:luokka a) e-luokka) i)) arrows))
         arrow-y (when arrow-index (* arrow-index row-height))
@@ -141,7 +141,7 @@
          :font-family "roboto, sans-serif"
          :font-weight "bold"
          :fill "#ffffff"}
-        e-luku " kWh" [:tspan {:baseline-shift "sub" :font-size 8} "E"] "/m&#178;/" (pdf-localization :vuosi)]])))
+        e-luku]])))
 
 (defn- stacked-arrows-alt [kieli e-luokka e-luku]
   (let [l (kieli loc/et-pdf-localization)]
@@ -195,5 +195,5 @@
         rajat (when nettoala
                 (e-luokka/e-luokka-rajat kayttotarkoitukset alakayttotarkoitukset versio alakayttotarkoitus-id nettoala))]
     [:div {:class "etusivu-grafiikka"}
-     [:div {:class "etusivu-grafiikka-otsikko"} (l :energiatehokkuusluokka-otsikko)]
+     [:div {:class "etusivu-grafiikka-otsikko"} (l :energiatehokkuusluokka-otsikko) " (" (l :e-luku) ", kWh" [:sub "E"] "/m²/" (l :vuosi) ")"]
      (stacked-arrows {:kieli kieli :e-luokka e-luokka :e-luku e-luku :rajat rajat})]))
