@@ -26,8 +26,8 @@
        :y (+ y (/ h 2))
        :dy "0.35em"
        :text-anchor "start"
-       :font-size 13
-       :font-family "roboto, sans-serif"
+       :font-size 16
+       :font-family "carlito"
        :font-weight "bold"
        :fill text-color}
       letter]
@@ -37,8 +37,8 @@
        :y (+ y (/ h 2))
        :dy "0.35em"
        :text-anchor "start"
-       :font-size 13
-       :font-family "roboto, sans-serif"
+       :font-size 16
+       :font-family "carlito"
        :font-weight "bold"
        :fill text-color}
       numbers]]))
@@ -87,19 +87,22 @@
 (def svg-width (+ indicator-line-length e-luokka-indicator-margin))
 
 (def arrow-body-widths
-  [116
-   128
-   141
-   155
-   171
-   205
-   232
-   263
-   301])
+  (let [arrow-widths-in-px [141.373
+                            155.511
+                            171.063
+                            188.944
+                            226.288
+                            256.460
+                            289.649
+                            332.373]
+        tip-width-in-px (fn [x] (* 0.1 x))]
+    (->> arrow-widths-in-px
+         (mapv #(- % (tip-width-in-px %))))))
 
 (defn e-luokka-indicator
   [{:keys [e-luokka e-luku arrows]}]
-  (let [row-height (+ arrow-height arrow-spacing)
+  (let [arrow-height 30
+        row-height (+ arrow-height arrow-spacing)
         arrow-index (first (keep-indexed (fn [i a] (when (= (:luokka a) e-luokka) i)) arrows))
         arrow-y (when arrow-index (* arrow-index row-height))
         indicator-width 180
@@ -109,8 +112,9 @@
         x-tip (- x-start indicator-tip-width)
         h arrow-height
         cy (when arrow-y (+ arrow-y (/ h 2)))
-        luokka-x (+ x-tip 20)
-        luku-x (+ x-tip 60)]
+        text-y (- cy 3)
+        luokka-x (+ x-tip 48)
+        luku-x (+ luokka-x 40)]
     (when arrow-index
       [:g
        [:polygon
@@ -123,22 +127,22 @@
          :fill "#000000"}]
        [:text
         {:x luokka-x
-         :y cy
+         :y text-y
          :dy "0.35em"
          :text-anchor "start"
-         :font-size 16
-         :font-family "roboto, sans-serif"
+         :font-size 21.33
+         :font-family "carlito"
          :font-weight "bold"
          :fill "#ffffff"}
         e-luokka
-        [:tspan {:baseline-shift "sub" :font-size 9.33} "2027"]]
+        [:tspan {:baseline-shift "sub" :font-size 12.43} "2027"]]
        [:text
         {:x luku-x
-         :y cy
+         :y text-y
          :dy "0.35em"
          :text-anchor "start"
-         :font-size 16
-         :font-family "roboto, sans-serif"
+         :font-size 21.33
+         :font-family "carlito"
          :font-weight "bold"
          :fill "#ffffff"}
         e-luku]])))
