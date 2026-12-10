@@ -44,14 +44,14 @@
       numbers]]))
 
 (def arrows
-  [{:letter "A+" :color "#009641" :luokka "A+"}
-   {:letter "A" :color "#c8d302" :luokka "A"}
-   {:letter "B" :color "#ffed00" :luokka "B"}
-   {:letter "C" :color "#fbb900" :luokka "C"}
-   {:letter "D" :color "#ec6608" :luokka "D"}
-   {:letter "E" :color "#e50104" :text-color "#ffffff" :luokka "E"}
-   {:letter "F" :color "#e40202" :text-color "#ffffff" :luokka "F"}
-   {:letter "G" :color "#e40202" :text-color "#ffffff" :luokka "G"}])
+  [{:letter "A+" :color "#2da348" :luokka "A+"}
+   {:letter "A" :color "#4dbd38" :luokka "A"}
+   {:letter "B" :color "#fff200" :luokka "B"}
+   {:letter "C" :color "#fab20b" :luokka "C"}
+   {:letter "D" :color "#f25c19" :luokka "D"}
+   {:letter "E" :color "#ed1d24" :text-color "#ffffff" :luokka "E"}
+   {:letter "F" :color "#ed1d24" :text-color "#ffffff" :luokka "F"}
+   {:letter "G" :color "#ed1d24" :text-color "#ffffff" :luokka "G"}])
 
 (defn build-ranges [raja-asteikko]
   (into {}
