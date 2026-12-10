@@ -44,7 +44,7 @@
       numbers]]))
 
 (def arrows
-  [{:letter "A+" :color "#2da348" :luokka "A+"}
+  [{:letter "A+" :color "#2da348" :text-color "#ffffff" :luokka "A+"}
    {:letter "A" :color "#4dbd38" :luokka "A"}
    {:letter "B" :color "#fff200" :luokka "B"}
    {:letter "C" :color "#fab20b" :luokka "C"}
