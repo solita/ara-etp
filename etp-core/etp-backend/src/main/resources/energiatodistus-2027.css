@@ -634,6 +634,7 @@ div#etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
     margin-top: 2mm;
     padding: 1mm;
     background-color: #f0f2f4;
+    line-height: 1.0;
 }
 
 .koontisivu #toteutunut-energia-info p {
