@@ -335,6 +335,12 @@ table.common-table thead > tr > th {
     color: #263040;
     text-align: center;
     vertical-align: bottom;
+    line-height: 1.2;
+    padding: 0;
+}
+
+table.common-table thead > tr {
+    height: 12mm;
 }
 
 table.common-table tbody th {
@@ -343,14 +349,24 @@ table.common-table tbody th {
     text-align: left;
     font-weight: normal;
     color: #263040;
+    vertical-align: middle;
+    line-height: 1.2;
+    padding: 0;
+}
+
+table.common-table tbody > tr {
+    height: 5mm;
 }
 
 table.common-table td {
     border: 0.4px solid #c5ccd6;
     text-align: center;
+    vertical-align: middle;
+    line-height: 1.2;
+    padding: 0;
 }
 
-table.common-table td:last-child {
+    table.common-table td:last-child {
     border-right: none;
 }
 
@@ -574,17 +590,32 @@ div#etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
     margin-bottom: 2mm;
 }
 
-.koontisivu #koontisivu-suuruudet dl, dt, dd {
+.koontisivu #koontisivu-suuruudet dt {
     display: inline;
     text-align: left;
 }
 
-.koontisivu #koontisivu-suuruudet dt {
-    /* width: 40mm; */
+.koontisivu #koontisivu-suuruudet dd {
+    display: inline;
+    text-align: left;
+    width: 40mm;
 }
 
-.koontisivu #koontisivu-suuruudet dd {
-    width: 40mm;
+.koontisivu #koontisivu-suuruudet dl {
+    display: block;
+}
+
+.koontisivu #koontisivu-suuruudet > dl > div:last-child {
+    display: table;
+    width: 100%;
+}
+
+.koontisivu #koontisivu-suuruudet > dl > div:last-child > dt {
+    display: table-cell;
+}
+
+.koontisivu #koontisivu-suuruudet > dl > div:last-child > dd {
+    display: table-cell;
 }
 
 .koontisivu #koontisivu-lammitetty-nettoala {
@@ -595,8 +626,10 @@ div#etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
     margin-right: 10mm;
 }
 
-.koontisivu #koontisivu-valmius-reagoida-ulkoisiin-signaaleihin {
-    margin-right: 0mm;
+.koontisivu #koontisivu-suuruudet #koontisivu-valmius-reagoida-ulkoisiin-signaaleihin {
+    margin: 0;
+    vertical-align: middle;
+    width: 15mm;
 }
 
 .koontisivu #koontisivu-lammonjakojarjestelma-lampotilajousto-value {
@@ -614,7 +647,7 @@ div#etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 }
 
 .koontisivu dl.table-description-list.koontisivu-lammitys-compact dt {
-    width: 23%;
+    width: 25%;
 }
 
 .koontisivu #lammonjako-lampotilajousto {
@@ -625,9 +658,24 @@ div#etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
     margin-bottom: 0;
 }
 
+.koontisivu #koontisivu-tiedot-ovat-vuodelta-dl dt {
+    display: inline;
+    margin: 0;
+}
+
+.koontisivu #koontisivu-tiedot-ovat-vuodelta-dl dd {
+    display: inline;
+    margin-left: 10mm;
+}
+
 .koontisivu #koontisivu-toteutunut-ostoenergia-lisatietoja {
     height: 1.5em;
     vertical-align: top;
+}
+
+.koontisivu #koontisivu-toteutunut-vuosikulutus-table {
+    margin-bottom: 3mm;
+    margin-top: 1mm;
 }
 
 .koontisivu #toteutunut-energia-info {

@@ -125,7 +125,7 @@
             (get-in [(kieli {:fi :lisatietoja-fi
                              :sv :lisatietoja-sv})])
             h)]
-       [:table {:class "common-table"}
+       [:table {:id "koontisivu-toteutunut-vuosikulutus-table" :class "common-table"}
         [:thead
          [:tr
           [:th]
@@ -152,9 +152,8 @@
           [:td (-> energiatodistus :toteutunut-ostoenergiankulutus :fossiiliset-polttoaineet-vuosikulutus-yhteensa-nettoala (fmt 0))]
           [:td (-> energiatodistus :toteutunut-ostoenergiankulutus :kaukojaahdytys-vuosikulutus-yhteensa-nettoala (fmt 0))]
           [:td (-> energiatodistus :toteutunut-ostoenergiankulutus :uusiutuva-energia-vuosituotto-yhteensa-nettoala (fmt 0))]]]]
-       [:div
-        [:div {:id "toteutunut-energia-info"}
-         [:p (l :toteutunut-ostoenergia-info)]]]]
+       [:div {:id "toteutunut-energia-info"}
+        [:p (l :toteutunut-ostoenergia-info)]]]
       [:div {:class "page-section"
              :id    "koontisivu-keskeiset-toimenpiteet-section"}
        [:h2 (l :keskeiset-toimenpiteet-otsikko)]
