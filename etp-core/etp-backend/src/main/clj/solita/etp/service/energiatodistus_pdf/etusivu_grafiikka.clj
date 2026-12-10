@@ -81,9 +81,10 @@
       arrows)))
 
 (def arrow-height 26)
+(def e-luku-arrow-height 30)
 (def arrow-spacing 5)
 (def indicator-line-length 370)
-(def e-luokka-indicator-margin 210)
+(def e-luokka-indicator-margin 215)
 (def svg-width (+ indicator-line-length e-luokka-indicator-margin))
 
 (def arrow-body-widths
@@ -101,16 +102,16 @@
 
 (defn e-luokka-indicator
   [{:keys [e-luokka e-luku arrows]}]
-  (let [arrow-height 30
-        row-height (+ arrow-height arrow-spacing)
+  (let [row-height (+ arrow-height arrow-spacing)
         arrow-index (first (keep-indexed (fn [i a] (when (= (:luokka a) e-luokka) i)) arrows))
-        arrow-y (when arrow-index (* arrow-index row-height))
-        indicator-width 180
+        arrow-y-offset (/ (- arrow-height e-luku-arrow-height) 2)
+        arrow-y (when arrow-index (+ (* arrow-index row-height) arrow-y-offset))
+        indicator-width 171
         indicator-tip-width 17
         x-end (+ indicator-line-length e-luokka-indicator-margin)
         x-start (- x-end indicator-width)
         x-tip (- x-start indicator-tip-width)
-        h arrow-height
+        h e-luku-arrow-height
         cy (when arrow-y (+ arrow-y (/ h 2)))
         text-y (- cy 3)
         luokka-x (+ x-tip 48)
