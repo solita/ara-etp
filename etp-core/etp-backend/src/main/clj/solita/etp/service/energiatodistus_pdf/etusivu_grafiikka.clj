@@ -126,18 +126,18 @@
          :y cy
          :dy "0.35em"
          :text-anchor "start"
-         :font-size 13
+         :font-size 16
          :font-family "roboto, sans-serif"
          :font-weight "bold"
          :fill "#ffffff"}
         e-luokka
-        [:tspan {:baseline-shift "sub" :font-size 8} "2027"]]
+        [:tspan {:baseline-shift "sub" :font-size 9.33} "2027"]]
        [:text
         {:x luku-x
          :y cy
          :dy "0.35em"
          :text-anchor "start"
-         :font-size 13
+         :font-size 16
          :font-family "roboto, sans-serif"
          :font-weight "bold"
          :fill "#ffffff"}
