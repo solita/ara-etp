@@ -1,5 +1,6 @@
 (ns solita.etp.service.energiatodistus-pdf.etusivu-grafiikka
   (:require
+    [clojure.string :as str]
     [solita.etp.service.localization :as loc]
     [solita.etp.service.e-luokka :as e-luokka]))
 
@@ -53,6 +54,8 @@
    {:letter "F" :color "#ed1d24" :text-color "#ffffff" :luokka "F"}
    {:letter "G" :color "#ed1d24" :text-color "#ffffff" :luokka "G"}])
 
+(def en-dash "–")
+
 (defn build-ranges [raja-asteikko]
   (into {}
         (map-indexed
@@ -60,7 +63,7 @@
             (let [[prev _] (get raja-asteikko (dec idx))]
               [letter
                (if prev
-                 (str (inc prev) "–" value)
+                 (str (inc prev) en-dash value)
                  (str "&lt; " value))]))
           raja-asteikko)))
 
@@ -148,12 +151,28 @@
          :fill "#ffffff"}
         e-luku]])))
 
-(defn- stacked-arrows-alt [kieli e-luokka e-luku]
-  (let [l (kieli loc/et-pdf-localization)]
+(defn- limits-alt [l arrows]
+  (->> arrows
+       (filter :numbers)
+       (map (fn [{:keys [letter numbers]}]
+              (str letter ": "
+                   (-> numbers
+                       (str/replace (re-pattern (str "^(\\d+)" en-dash "(\\d+)$"))
+                                    (str (l :luokka-valilla-teksti) " $1 " (l :luokka-ja-teksti) " $2"))
+                       (str/replace "&#8804;" "≤")
+                       (str/replace "&lt;" "<")
+                       (str/replace "&gt;" ">")))))
+       (str/join ", ")))
+
+(defn- stacked-arrows-alt [kieli e-luokka e-luku arrows]
+  (let [l (kieli loc/et-pdf-localization)
+        limits (limits-alt l arrows)]
     (str
       (l :energialuokka-teksti) " " e-luokka ". "
       (l :energialuku-teksti) " " e-luku  " " (l :kwh-m2-vuosi) ". "
-      (l :asteikko-teksti))))
+      (l :asteikko-teksti)
+      (when (seq limits)
+        (str " " (l :luokkien-rajat-teksti) " " limits ".")))))
 
 (defn stacked-arrows [{:keys [kieli e-luokka e-luku rajat]}]
   (let [l (kieli loc/et-pdf-localization)
@@ -162,7 +181,7 @@
         row-height (+ arrow-height arrow-spacing)
         total-height (* row-height num-arrows)
 
-        alt-text (stacked-arrows-alt kieli e-luokka e-luku)
+        alt-text (stacked-arrows-alt kieli e-luokka e-luku arrows)
 
         arrow-elements (for [[i {:keys [letter numbers color text-color]}](map-indexed vector arrows)]
           (let [body-width (get arrow-body-widths i)

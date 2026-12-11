@@ -493,6 +493,9 @@
         :energialuokka-teksti                       "Energiatehokkuusluokka on"
         :energialuku-teksti                         "E-luku on"
         :asteikko-teksti                            "Asteikko on A+-luokasta G-luokkaan, jossa A+-luokka on energiatehokkain ja G-luokka tehottomin."
+        :luokkien-rajat-teksti                      "Luokkien rajat:"
+        :luokka-valilla-teksti                      "välillä"
+        :luokka-ja-teksti                           "ja"
 
         ;; Ilmastoselvitys
         :ilmastoselvitys-otsikko                    "Hiilijalanjälki ja hiilikädenjälki (GWP*)"
@@ -712,6 +715,9 @@
         :energialuokka-teksti                       "Energiatehokkuusluokka on (sv)"
         :energialuku-teksti                         "E-luku on (sv)"
         :asteikko-teksti                            "Asteikko on A+-luokasta G-luokkaan, jossa A+-luokka on energiatehokkain ja G-luokka tehottomin. (sv)"
+        :luokkien-rajat-teksti                      "Luokkien rajat: (sv)"
+        :luokka-valilla-teksti                      "välillä (sv)"
+        :luokka-ja-teksti                           "ja (sv)"
 
         ;; Ilmastoselvitys page
         :ilmastoselvitys-otsikko                    "Hiilijalanjälki ja hiilikädenjälki (GWP*) (sv)"
