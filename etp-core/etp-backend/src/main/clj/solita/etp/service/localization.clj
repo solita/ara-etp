@@ -327,7 +327,7 @@
         :energiakaytosta-syntyvat-kasvihuonepaastot "Energiakäytöstä syntyvät kasvihuonekaasupäästöt"
         :uusiutuva-energian-osuus                   "Paikan päällä tuotetun uusiutuvan energian osuus energiankäytöstä"
         :kasvihuonepaastot                          "Rakennuksen elinkaaren aikaiset kasvihuonekaasupäästöt (GWP)"
-        :energiatehokkuusluokka-otsikko             "Rakennuksen laskennallinen energiatehokkuusluokka ja vertailuluku (E-luku)"
+        :energiatehokkuusluokka-otsikko             "Rakennuksen laskennallinen energiatehokkuusluokka ja vertailuluku"
         :paastoton-rakennus                         "Päästötön rakennus"
         :vuosi                                      "vuosi"
         :a+luokka-otsikko                           "A+-luokka"
@@ -342,6 +342,7 @@
         :a0-merkinta-a0-korjattu-teksti             "Rakennus täyttää korjatun päästöttömän rakennuksen vaatimukset, A0_korjattu"
         :a0-merkinta-a0-mpr-teksti                 "Rakennus täyttää uuden päästöttömän massiivipuurakennuksen vaatimukset, A0_MPR"
         :eluku-otsikko                              "E-luku"
+        :e-luku                                     "E-luku"
         :eluku-teksti                               "Perustuu rakennuksen laskennalliseen energiankulutukseen ja energiamuotojen kertoimiin.\n
                                                     Vakioituun käyttöön perustuva laskenta huomioi lämmitys-, ilmanvaihto- ja jäähdytysjärjestelmät sekä\n
                                                     kuluttajalaitteet ja valaistuksen. Vakioitu käyttö mahdollistaa\n
@@ -489,9 +490,12 @@
         :laskentatyokalu-nimi-versio                "Laskentatyökalun nimi ja versionumero:"
         :yritys                                     "Yritys"
         :sahkoinen-allekirjoitus                    "Sähköinen allekirjoitus"
-        :energialuokka-teksti                       "Energia-luokka on"
+        :energialuokka-teksti                       "Energiatehokkuusluokka on"
         :energialuku-teksti                         "E-luku on"
         :asteikko-teksti                            "Asteikko on A+-luokasta G-luokkaan, jossa A+-luokka on energiatehokkain ja G-luokka tehottomin."
+        :luokkien-rajat-teksti                      "Luokkien rajat:"
+        :luokka-valilla-teksti                      "välillä"
+        :luokka-ja-teksti                           "ja"
 
         ;; Ilmastoselvitys
         :ilmastoselvitys-otsikko                    "Hiilijalanjälki ja hiilikädenjälki (GWP*)"
@@ -548,7 +552,7 @@
         :energiakaytosta-syntyvat-kasvihuonepaastot "Energiakäytöstä syntyvät kasvihuonekaasupäästöt (sv)"
         :uusiutuva-energian-osuus                   "Paikan päällä tuotetun uusiutuvan energian osuus energiankäytöstä (sv)"
         :kasvihuonepaastot                          "Rakennuksen elinkaaren aikaiset kasvihuonekaasupäästöt (GWP) (sv)"
-        :energiatehokkuusluokka-otsikko             "Rakennuksen laskennallinen energiatehokkuusluokka ja vertailuluku (E-luku) (sv)"
+        :energiatehokkuusluokka-otsikko             "Rakennuksen laskennallinen energiatehokkuusluokka ja vertailuluku (sv)"
         :paastoton-rakennus                         "Päästötön rakennus (sv)"
         :vuosi                                      "år"
         :a+luokka-otsikko                           "A+-luokka"
@@ -563,6 +567,7 @@
         :a0-merkinta-a0-korjattu-teksti             "Rakennus täyttää korjatun päästöttömän rakennuksen vaatimukset, A0_korjattu (sv)"
         :a0-merkinta-a0-mpr-teksti                 "Rakennus täyttää uuden päästöttömän massiivipuurakennuksen vaatimukset, A0_MPR (sv)"
         :eluku-otsikko                              "E-luku (sv)"
+        :e-luku                                     "E-luku (sv)"
         :eluku-teksti                               "Perustuu rakennuksen laskennalliseen energiankulutukseen ja energiamuotojen kertoimiin.\n
                                                      Vakioituun käyttöön perustuva laskenta huomioi lämmitys-, ilmanvaihto- ja jäähdytysjärjestelmät sekä\n
                                                      kuluttajalaitteet ja valaistuksen. Vakioitu käyttö mahdollistaa\n
@@ -707,9 +712,12 @@
         :laskentatyokalu-nimi-versio                "Laskentatyökalun nimi ja versionumero: (sv)"
         :yritys                                     "Yritys (sv)"
         :sahkoinen-allekirjoitus                    "Sähköinen allekirjoitus (sv)"
-        :energialuokka-teksti                       "Energia-luokka on (sv)"
+        :energialuokka-teksti                       "Energiatehokkuusluokka on (sv)"
         :energialuku-teksti                         "E-luku on (sv)"
         :asteikko-teksti                            "Asteikko on A+-luokasta G-luokkaan, jossa A+-luokka on energiatehokkain ja G-luokka tehottomin. (sv)"
+        :luokkien-rajat-teksti                      "Luokkien rajat: (sv)"
+        :luokka-valilla-teksti                      "välillä (sv)"
+        :luokka-ja-teksti                           "ja (sv)"
 
         ;; Ilmastoselvitys page
         :ilmastoselvitys-otsikko                    "Hiilijalanjälki ja hiilikädenjälki (GWP*) (sv)"

@@ -566,6 +566,11 @@ div#etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
     padding: 0px 5px 5px 0px;
 }
 
+.etusivu-grafiikka-otsikko sub {
+    vertical-align: sub;
+    position: static;
+}
+
 .koontisivu #koontisivu-yleiset-tiedot {
     height: 141.5mm;
 }
