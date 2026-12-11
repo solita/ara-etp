@@ -695,11 +695,12 @@ div#etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 
 .koontisivu #koontisivu-keskeiset-toimenpiteet-section p {
     margin: 0px 0px 3px 0px;
+    color: #263040;
+
 }
 
 .koontisivu #koontisivu-keskeiset-toimenpiteet {
-    height: 62mm;
-    color: #263040;
+    height: 63mm;
 }
 
 .koontisivu #koontisivu-havaintokaynti-tyokalu {
