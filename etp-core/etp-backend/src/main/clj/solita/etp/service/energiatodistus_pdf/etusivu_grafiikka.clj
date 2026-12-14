@@ -144,6 +144,7 @@
         {:x luku-x
          :y text-y
          :dy "0.35em"
+         :dx 2
          :text-anchor "start"
          :font-size 20
          :font-family "carlito"
