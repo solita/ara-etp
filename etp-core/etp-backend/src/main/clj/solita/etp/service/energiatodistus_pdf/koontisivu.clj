@@ -159,27 +159,23 @@
        [:h2 (l :keskeiset-toimenpiteet-otsikko)]
        [:p [:strong (l :ei-koske-teksti)]]
        (let [ei-olemassaoleva (not= (get-in energiatodistus [:perustiedot :laatimisvaihe]) 2)
-             a-luokka (#{"A" "A+"} (get-in energiatodistus [:tulokset :e-luokka]))]
-         (if (-> energiatodistus :perusparannuspassi-valid)
+             a-luokka (#{"A" "A+"} (get-in energiatodistus [:tulokset :e-luokka]))
+             ppp (:perusparannuspassi-valid energiatodistus)]
+         (if (or ei-olemassaoleva a-luokka ppp)
            [:div
             (when ei-olemassaoleva
               [:p (l :toimenpiteet-ei-koske-uudisrakennusta)])
             (when a-luokka
               [:p (l :toimenpiteet-ei-koske-a-luokkaa)])
-            [:p (str (l :perusparannuspassi-laadinta)
-                     " "
-                     (-> energiatodistus :perusparannuspassi-id h))]]
+            (when ppp
+              [:p (str (l :perusparannuspassi-laadinta)
+                       " "
+                       (-> energiatodistus :perusparannuspassi-id h))])]
            [:div
-            (when ei-olemassaoleva
-              [:p (l :toimenpiteet-ei-koske-uudisrakennusta)])
-            (when a-luokka
-              [:p (l :toimenpiteet-ei-koske-a-luokkaa)])
-            (when (and (not ei-olemassaoleva) (not a-luokka))
-              (list
-                [:p {:id "koontisivu-keskeiset-toimenpiteet"}
-                 (-> energiatodistus :perustiedot (get-in [(kieli {:fi :keskeiset-suositukset-fi
-                                                                   :sv :keskeiset-suositukset-sv})]) h)]
-                [:p (l :toimenpiteet-yksityiskohtaisemmin)]))]))]
+            [:p {:id "koontisivu-keskeiset-toimenpiteet"}
+             (-> energiatodistus :perustiedot (get-in [(kieli {:fi :keskeiset-suositukset-fi
+                                                               :sv :keskeiset-suositukset-sv})]) h)]
+            [:p (l :toimenpiteet-yksityiskohtaisemmin)]]))]
 
       [:div {:class "page-section"
              :id    "koontisivu-havaintokaynti-tyokalu"}
