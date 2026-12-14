@@ -27,7 +27,7 @@
        :y (+ y (/ h 2))
        :dy "0.35em"
        :text-anchor "start"
-       :font-size 16
+       :font-size 15
        :font-family "carlito"
        :font-weight "bold"
        :fill text-color}
@@ -38,7 +38,7 @@
        :y (+ y (/ h 2))
        :dy "0.35em"
        :text-anchor "start"
-       :font-size 16
+       :font-size 15
        :font-family "carlito"
        :font-weight "bold"
        :fill text-color}
@@ -134,18 +134,18 @@
          :y text-y
          :dy "0.35em"
          :text-anchor "start"
-         :font-size 21.33
+         :font-size 20
          :font-family "carlito"
          :font-weight "bold"
          :fill "#ffffff"}
         e-luokka
-        [:tspan {:baseline-shift "sub" :font-size 12.43} "2027"]]
+        [:tspan {:baseline-shift "sub" :font-size 11} "2027"]]
        [:text
         {:x luku-x
          :y text-y
          :dy "0.35em"
          :text-anchor "start"
-         :font-size 21.33
+         :font-size 20
          :font-family "carlito"
          :font-weight "bold"
          :fill "#ffffff"}
