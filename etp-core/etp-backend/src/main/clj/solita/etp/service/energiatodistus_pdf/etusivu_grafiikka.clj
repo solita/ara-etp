@@ -10,8 +10,10 @@
         bw body-width
         tw tip-width
         cy (+ y (/ h 2))
+        text-y cy
+        text-transform (str "translate(0 " text-y ") scale(1.25 1.25) translate(0 -" text-y ")")
         letter-padding 5
-        numbers-x 32]
+        numbers-x 22]
     [:g
      [:polygon
       {:points (str
@@ -24,10 +26,11 @@
 
      [:text
       {:x (+ x letter-padding)
-       :y (+ y (/ h 2))
+       :y text-y
        :dy "0.35em"
        :text-anchor "start"
-       :font-size 15
+       :font-size 12
+       :transform text-transform
        :font-family "carlito"
        :font-weight "bold"
        :fill text-color}
@@ -35,10 +38,11 @@
 
      [:text
       {:x (+ x numbers-x)
-       :y (+ y (/ h 2))
+       :y text-y
        :dy "0.35em"
        :text-anchor "start"
-       :font-size 15
+       :font-size 12
+       :transform text-transform
        :font-family "carlito"
        :font-weight "bold"
        :fill text-color}
