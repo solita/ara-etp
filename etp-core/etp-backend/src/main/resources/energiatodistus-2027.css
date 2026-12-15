@@ -121,6 +121,7 @@ sub {
 
 .toimenpide-ehdotukset dl {
     display: table;
+    table-layout: fixed;
     width: 100%;
     border-collapse: collapse;
     margin: 0;
@@ -135,24 +136,27 @@ sub {
 .toimenpide-ehdotukset dt,
 .toimenpide-ehdotukset dd {
     display: table-cell;
-    padding: 1px 7px 1px 5px;
     border-bottom: 1px solid #c5ccd6;
 }
 
 .toimenpide-ehdotukset dt {
     font-weight: bold;
     background-color: #263040;
+    padding: 3px 5px 3px 3px;
+    width: 15px;
     color: white;
     text-align: center;
 }
 
 .toimenpide-ehdotukset dd {
-    width: 100%;
+    width: auto;
+    padding: 1px 7px 1px 5px;
 }
 
 .toimenpide-ehdotukset table {
     width: 100%;
     border-collapse: collapse;
+    table-layout: fixed;
     margin-top: 3px;
     margin-bottom: 5px;
 }
@@ -190,12 +194,16 @@ sub {
     text-align: center;
 }
 
+.toimenpide-ehdotukset table th:first-child {
+    width: 15px;
+    padding: 3px 5px 3px 3px;
+}
+
 .toimenpide-ehdotukset table td:first-child {
     background-color: #263040;
     color: white;
     font-weight: bold;
     text-align: center;
-    width: 15px;
     padding: 3px 5px 3px 3px;
     border-bottom: 1px solid #c5ccd6;
 }
