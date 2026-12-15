@@ -25,8 +25,8 @@
        [:th.header-unit (str (l :kwh-vuosi))]
        [:th.header-unit (str (l :kwh-vuosi))]
        [:th.header-unit (str (l :kwh-vuosi))]
-       [:th.header-unit (str (l :kwhE-m2-vuosi ))]
-       [:th.header-unit (str (l :kgCO2ekv/vuosi ))]]]
+       [:th.header-unit "kWh" [:span.unit-subscript "E"] "/m&#178;/" (l :vuosi)]
+       [:th.header-unit "kgCO" [:span.unit-subscript "2"] "ekv/" (l :vuosi)]]]
 
      [:tbody
       (map
