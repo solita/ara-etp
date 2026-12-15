@@ -5,16 +5,24 @@
   (:import
     [com.openhtmltopdf.pdfboxout PdfRendererBuilder PdfRendererBuilder$PdfAConformance]
     [com.openhtmltopdf.svgsupport BatikSVGDrawer]
-    (com.openhtmltopdf.outputdevice.helper BaseRendererBuilder$FontStyle)
+    (com.openhtmltopdf.outputdevice.helper BaseRendererBuilder$FontStyle BaseRendererBuilder$FSFontUseCase)
     (java.io ByteArrayOutputStream InputStream)
     (com.openhtmltopdf.extend FSSupplier)
+    (java.util EnumSet)
     (org.apache.pdfbox.multipdf PDFMergerUtility)
     (org.apache.pdfbox.io IOUtils RandomAccessReadBuffer)))
 
 (defn- add-font [builder family font-resource font-weight font-style]
   (.useFont builder (reify FSSupplier
                       (supply [^InputStream _]
-                        (-> font-resource io/resource io/input-stream)))  family (int font-weight) font-style true))
+                        (-> font-resource io/resource io/input-stream)))
+             family
+             (int font-weight)
+             font-style
+             true
+             (EnumSet/of
+               BaseRendererBuilder$FSFontUseCase/DOCUMENT
+               BaseRendererBuilder$FSFontUseCase/SVG)))
 
 (defn- render-template-with-content [template data layout]
   (if-let [content (when template
