@@ -428,7 +428,7 @@
         :te-lampo-muutos                            "Lämpö,\nostoenergian\nmuutos"
         :te-sahko-muutos                            "Sähkö,\nostoenergian\nmuutos"
         :te-jaahdytyden-muutos                      "Jäähdytys,\nostoenergian\nmuutos"
-        :eluvun-muutos                              "E-luvun \nmuuutos"
+        :eluvun-muutos                              "E-luvun \nmuutos"
         :kasvihuonepaastojen-muutos                 "Energiankäytön\nkasvihuonekaasu-\npäästöjen muutos"
         :huomiot-pohjat-otsikko                     "Huomiot – ylä- ja alapohja"
         :te-lammitys-ilmanvaihto-otsikko            "Toimenpide-ehdotukset: Lämmitys-, ilmastointi- ja ilmanvaihtojärjestelmät"
