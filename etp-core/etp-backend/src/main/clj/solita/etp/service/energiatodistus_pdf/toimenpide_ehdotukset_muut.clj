@@ -1,7 +1,7 @@
 (ns solita.etp.service.energiatodistus-pdf.toimenpide-ehdotukset-muut
   (:require
     [solita.etp.service.localization :as loc]
-    [solita.etp.service.energiatodistus-pdf.toimenpide_ehdotukset :as et]
+    [solita.etp.service.energiatodistus-pdf.toimenpide-ehdotukset :as et]
     [hiccup.core :refer [h]]))
 
 (defn toimenpide-ehdotukset-muut [{:keys [kieli energiatodistus]}]

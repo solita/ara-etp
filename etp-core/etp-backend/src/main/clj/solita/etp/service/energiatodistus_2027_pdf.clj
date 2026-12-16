@@ -14,8 +14,8 @@
             [solita.etp.service.energiatodistus-pdf.koontisivu :as koontisivu]
             [solita.etp.service.energiatodistus-pdf.lahtotiedot :as et-lahtotiedot]
             [solita.etp.service.energiatodistus-pdf.tulokset :as et-tulokset]
-            [solita.etp.service.energiatodistus-pdf.toimenpide_ehdotukset_rakennuksen_vaippa :as te-rakennusvaippa]
-            [solita.etp.service.energiatodistus-pdf.toimenpide_ehdotukset_lammitys_ilmanvaihto :as te-lammitys-ilmanvaihto]
+            [solita.etp.service.energiatodistus-pdf.toimenpide-ehdotukset-rakennuksen-vaippa :as te-rakennusvaippa]
+            [solita.etp.service.energiatodistus-pdf.toimenpide-ehdotukset-lammitys-ilmanvaihto :as te-lammitys-ilmanvaihto]
             [solita.etp.service.energiatodistus-pdf.toimenpide-ehdotukset-muut :as te-muut]
             [solita.etp.service.energiatodistus-pdf.lisamerkintoja :as et-lisamerkintoja]
             [solita.etp.service.energiatodistus-pdf.ilmastoselvitys :as ilmastoselvitys])

@@ -1,4 +1,4 @@
-(ns solita.etp.service.energiatodistus-pdf.toimenpide_ehdotukset
+(ns solita.etp.service.energiatodistus-pdf.toimenpide-ehdotukset
   (:require
     [solita.etp.service.localization :as loc]
     [solita.common.formats :as formats]))
