@@ -20,6 +20,25 @@
             (conj (subs text start)))
           text)))))
 
+  (defn with-subscript [text]
+      (when text
+        (let [matcher (re-matcher #"<sub>([^<]*)</sub>" text)]
+          (loop [start 0
+                 children []]
+            (if (.find matcher)
+              (recur (.end matcher)
+                     (cond-> children
+                       (< start (.start matcher))
+                       (conj (subs text start (.start matcher)))
+
+                       true
+                       (conj [:span.unit-subscript (.group matcher 1)])))
+              (if (seq children)
+                (cond-> (into [:span] children)
+                  (< start (count text))
+                  (conj (subs text start)))
+                text))))))
+
 (def ppp-pdf-localization
   {:fi {:rakennuksen-nimi                  "Rakennuksen nimi"
         :rakennuksen-osoite                "Rakennuksen osoite"
@@ -700,6 +719,8 @@
         :uusiutuva-energia-table                    "Uusiutuva energia (sv)"
         :kwh-vuosi                                  "kWh/vuosi (sv)"
         :kwh-m2-vuosi                               "kWh/m²/vuosi (sv)"
+        :kwhE-m2-vuosi                              "kWh<sub>E</sub>/m²/år"
+        :kgCO2ekv/vuosi                             "kgCO<sub>2</sub>ekv/år"
         :toteutunut-ostoenergia-info                "Toteutunutta ostoenergiankulutusta ei voi verrata laskennalliseen ostoenergiankulutukseen. Toteutunut kulutus perustuu rakennuksen todellisiin energialaskuihin ja vaihtelee mm. rakennuksen sijainnin, käyttäjämäärän, käyttötottumusten ja sääolojen mukaan. Se voi myös sisältää kulutuksia, joita ei huomioida laskennallisessa tarkastelussa. Uusiutuvan energian osalta on ilmoitettu koko vuosituotanto. (sv)"
         :keskeiset-toimenpiteet-otsikko             "Keskeiset toimenpiteet rakennuksen E-luvun parantamiseksi (sv)"
         :ei-koske-teksti                            "Ei koske uutta rakennusta, laajamittaisesti perusparannettavaa rakennusta, vähintään A-luokkaan kuuluvaa rakennusta tai rakennusta, jolla on perusparannuspassi. (sv)"
