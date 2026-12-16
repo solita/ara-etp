@@ -456,7 +456,7 @@
                                                     Vaikutukset arvioidaan rakennuksen vakioidulla käytöllä.\n
                                                     LVI-järjestelmien osalta on arvioitava voidaanko ne mukauttaa toimimaan tehokkaammilla
                                                     lämpötila-asetuksilla"
-        :huomiot-lammitys-otsikko                   "Huomiot - tilojen ja käyttöveden lämmitysjäjestelmät"
+        :huomiot-lammitys-otsikko                   "Huomiot - tilojen ja käyttöveden lämmitysjärjestelmät"
         :te-arvio-teknisesta-kayttoiasta-otsikko    "Arvio lämmitysjärjestelmän jäljellä olevasta teknisestä käyttöiästä"
         :vuotta                                     "vuotta"
         :huomiot-ilmanvaihto-otsikko                "Huomiot - ilmanvaihto- ja ilmastointijärjestelmät"
@@ -678,7 +678,7 @@
                                                     Vaikutukset arvioidaan rakennuksen vakioidulla käytöllä.\n
                                                     LVI-järjestelmien osalta on arvioitava voidaanko ne mukauttaa toimimaan tehokkaammilla
                                                     lämpötila-asetuksilla (sv)"
-        :huomiot-lammitys-otsikko                   "Huomiot - tilojen ja käyttöveden lämmitysjäjestelmät (sv)"
+        :huomiot-lammitys-otsikko                   "Huomiot - tilojen ja käyttöveden lämmitysjärjestelmät (sv)"
         :te-arvio-teknisesta-kayttoiasta-otsikko    "Arvio lämmitysjärjestelmän jäljellä olevasta teknisestä käyttöiästä (sv)"
         :vuotta                                     "vuotta (sv)"
         :huomiot-ilmanvaihto-otsikko                "Huomiot - ilmanvaihto- ja ilmastointijärjestelmät (sv)"
