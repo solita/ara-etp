@@ -47,7 +47,8 @@
 (defn toimenpide-ehdotukset-pohjat [{:keys [kieli energiatodistus]}]
   (let [l (kieli loc/et-pdf-localization)]
     [:div {:class "toimenpide-ehdotukset"}
-     [:h3 (l :huomiot-pohjat-otsikko)]
+     [:h3 {:class "toimenpide-huomiot-pohjat-otsikko"}
+      (l :huomiot-pohjat-otsikko)]
      [:div {:class "toimenpide-huomiot-teksti"
             :id    "toimenpide-huomiot-pohjat-teksti"}
       (-> energiatodistus

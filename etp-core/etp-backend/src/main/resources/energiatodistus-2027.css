@@ -75,6 +75,10 @@ sub {
     margin-bottom: 1mm;
 }
 
+.toimenpide-ehdotukset .toimenpide-huomiot-pohjat-otsikko {
+    margin-top: 3mm;
+}
+
 .toimenpide-ehdotukset {
     line-height: 1.1;
 }
