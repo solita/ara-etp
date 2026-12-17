@@ -705,6 +705,7 @@
         :kwh-m2-vuosi                               "kWh/m²/vuosi (sv)"
         :kwhE-m2-vuosi                              "kWh_{E}/m²/år"
         :kgCO2ekv/vuosi                             "kgCO_{2}ekv/år"
+        :kgCO2ekv-m2                                "kgCO_{2}ekv/m²"
         :toteutunut-ostoenergia-info                "Toteutunutta ostoenergiankulutusta ei voi verrata laskennalliseen ostoenergiankulutukseen. Toteutunut kulutus perustuu rakennuksen todellisiin energialaskuihin ja vaihtelee mm. rakennuksen sijainnin, käyttäjämäärän, käyttötottumusten ja sääolojen mukaan. Se voi myös sisältää kulutuksia, joita ei huomioida laskennallisessa tarkastelussa. Uusiutuvan energian osalta on ilmoitettu koko vuosituotanto. (sv)"
         :keskeiset-toimenpiteet-otsikko             "Keskeiset toimenpiteet rakennuksen E-luvun parantamiseksi (sv)"
         :ei-koske-teksti                            "Ei koske uutta rakennusta, laajamittaisesti perusparannettavaa rakennusta, vähintään A-luokkaan kuuluvaa rakennusta tai rakennusta, jolla on perusparannuspassi. (sv)"
