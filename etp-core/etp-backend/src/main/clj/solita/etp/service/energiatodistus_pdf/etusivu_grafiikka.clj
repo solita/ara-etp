@@ -224,5 +224,5 @@
         rajat (when nettoala
                 (e-luokka/e-luokka-rajat kayttotarkoitukset alakayttotarkoitukset versio alakayttotarkoitus-id nettoala))]
     [:div {:class "etusivu-grafiikka"}
-     [:div {:class "etusivu-grafiikka-otsikko"} (l :energiatehokkuusluokka-otsikko) " (" (l :e-luku) ", kWh" [:sub "E"] "/m²/" (l :vuosi) ")"]
+     [:div {:class "etusivu-grafiikka-otsikko"} (l :energiatehokkuusluokka-otsikko) " (" (l :e-luku) ", " (loc/with-subscript (l :kwhE-m2-vuosi)) ")"]
      (stacked-arrows {:kieli kieli :e-luokka e-luokka :e-luku e-luku :rajat rajat})]))
