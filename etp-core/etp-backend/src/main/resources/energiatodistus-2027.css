@@ -16,16 +16,10 @@ body {
 }
 
 sub {
-    vertical-align: baseline;
-    font-size: 0.7em;
-    position: relative;
-    bottom: -0.25em;
-}
-
-.unit-subscript {
     vertical-align: sub;
     font-size: 0.7em;
     line-height: 0;
+    bottom: -0.25em;
 }
 
 .mock-data {
