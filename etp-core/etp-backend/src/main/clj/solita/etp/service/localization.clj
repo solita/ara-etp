@@ -16,7 +16,7 @@
                    (conj (subs text start (.start matcher)))
 
                    true
-                   (conj [:sub (.group matcher 1)])))
+                   (conj [:sub.unit-subscript (.group matcher 1)])))
           (if (seq children)
             (cond-> (into [:span] children)
               (< start (count text))
