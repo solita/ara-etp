@@ -16,9 +16,9 @@ body {
 }
 
 sub {
-    vertical-align: baseline;
+    vertical-align: sub;
     font-size: 0.7em;
-    position: relative;
+    line-height: 0;
     bottom: -0.25em;
 }
 
@@ -63,10 +63,14 @@ sub {
     background-color: white;
     color: #263040;
     height: auto;
-    font-size: 15px;
+    font-size: 16px;
     text-align: left;
     margin-top: 0;
-    margin-bottom: 3mm;
+    margin-bottom: 1mm;
+}
+
+.toimenpide-ehdotukset .toimenpide-huomiot-pohjat-otsikko {
+    margin-top: 3mm;
 }
 
 .toimenpide-ehdotukset {
@@ -121,6 +125,7 @@ sub {
 
 .toimenpide-ehdotukset dl {
     display: table;
+    table-layout: fixed;
     width: 100%;
     border-collapse: collapse;
     margin: 0;
@@ -135,24 +140,27 @@ sub {
 .toimenpide-ehdotukset dt,
 .toimenpide-ehdotukset dd {
     display: table-cell;
-    padding: 1px 7px 1px 5px;
     border-bottom: 1px solid #c5ccd6;
 }
 
 .toimenpide-ehdotukset dt {
     font-weight: bold;
     background-color: #263040;
+    padding: 2px 5px 1px 5px;
+    width: 15px;
     color: white;
     text-align: center;
 }
 
 .toimenpide-ehdotukset dd {
-    width: 100%;
+    width: auto;
+    padding: 1px 7px 1px 5px;
 }
 
 .toimenpide-ehdotukset table {
     width: 100%;
     border-collapse: collapse;
+    table-layout: fixed;
     margin-top: 3px;
     margin-bottom: 5px;
 }
@@ -161,6 +169,7 @@ sub {
     padding: 1px;
     text-align: center;
     line-height: 1;
+    vertical-align: bottom;
     white-space: pre-wrap;
 }
 
@@ -174,7 +183,7 @@ sub {
 .toimenpide-ehdotukset table th.header-unit {
     color: #263040;
     font-weight: normal;
-    padding: 0 0 1mm 0;
+    padding: 0 0 2mm 0;
     margin: 0;
 }
 
@@ -190,13 +199,19 @@ sub {
     text-align: center;
 }
 
+.toimenpide-ehdotukset table th:first-child {
+    width: 17.4px;
+    padding: 3px 5px 3px 3px;
+}
+
 .toimenpide-ehdotukset table td:first-child {
     background-color: #263040;
     color: white;
     font-weight: bold;
     text-align: center;
-    width: 15px;
-    padding: 3px 5px 3px 3px;
+    line-height: 1.1;
+    width: 17.4px;
+    padding: 2px 5px 1px 5px;
     border-bottom: 1px solid #c5ccd6;
 }
 
@@ -283,7 +298,7 @@ h2.top-of-page {
 h3 {
     background-color: #263040;
     color: white;
-    padding: 1px 4px;
+    padding: 3px 4px 1px 4px;
     font-weight: normal;
     font-size: 18px;
     letter-spacing: 0.01em;

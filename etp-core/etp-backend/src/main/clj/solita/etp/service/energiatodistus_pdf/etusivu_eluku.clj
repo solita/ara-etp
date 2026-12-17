@@ -16,7 +16,7 @@
                2 :a0-merkinta-a0-korjattu-teksti
                3 :a0-merkinta-a0-mpr-teksti
                nil)]
-    (loc/with-subscripts (l localization-key))))
+    (loc/with-subscript (l localization-key))))
 
 
 (defn et-etusivu-eluku-teksti [{:keys [kieli] :as params}]

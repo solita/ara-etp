@@ -1,7 +1,7 @@
-(ns solita.etp.service.energiatodistus-pdf.toimenpide_ehdotukset_rakennuksen_vaippa
+(ns solita.etp.service.energiatodistus-pdf.toimenpide-ehdotukset-rakennuksen-vaippa
   (:require
     [solita.etp.service.localization :as loc]
-    [solita.etp.service.energiatodistus-pdf.toimenpide_ehdotukset :as et]
+    [solita.etp.service.energiatodistus-pdf.toimenpide-ehdotukset :as et]
     [hiccup.core :refer [h]]))
 
 (defn toimenpide-ehdotukset-ulkoseinat [{:keys [kieli energiatodistus]}]
@@ -47,7 +47,8 @@
 (defn toimenpide-ehdotukset-pohjat [{:keys [kieli energiatodistus]}]
   (let [l (kieli loc/et-pdf-localization)]
     [:div {:class "toimenpide-ehdotukset"}
-     [:h3 (l :huomiot-pohjat-otsikko)]
+     [:h3 {:class "toimenpide-huomiot-pohjat-otsikko"}
+      (l :huomiot-pohjat-otsikko)]
      [:div {:class "toimenpide-huomiot-teksti"
             :id    "toimenpide-huomiot-pohjat-teksti"}
       (-> energiatodistus

@@ -2,11 +2,11 @@
   (:require [clojure.test :as t]
             [solita.etp.service.localization :as localization]))
 
-(t/deftest with-subscripts-test
+(t/deftest with-subscript-test
   (t/is (= [:span "Täyttää A0" [:sub "korjattu"] " vaatimukset"]
-           (localization/with-subscripts
-             "Täyttää A0_korjattu vaatimukset")))
+           (localization/with-subscript
+             "Täyttää A0_{korjattu} vaatimukset")))
   (t/is (= [:span "A0" [:sub "korjattu"] ", A0" [:sub "MPR"] "."]
-           (localization/with-subscripts "A0_korjattu, A0_MPR.")))
+           (localization/with-subscript "A0_{korjattu}, A0_{MPR}.")))
   (t/is (= "Ei alaindeksiä"
-           (localization/with-subscripts "Ei alaindeksiä"))))
+           (localization/with-subscript "Ei alaindeksiä"))))

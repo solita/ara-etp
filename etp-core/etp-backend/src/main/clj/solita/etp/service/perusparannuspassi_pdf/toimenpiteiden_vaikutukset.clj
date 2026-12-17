@@ -266,12 +266,12 @@
      [:h3 {:class "etusivu-h3"} (l :rakennus-toimenpiteiden-jalkeen)]
      [:dl {:class "tayttaa-vaatimukset-list"}
       [:div
-       [:dt (loc/with-subscripts (l :tayttaa-a0-korjattu-vaatimukset))]
+       [:dt (loc/with-subscript (l :tayttaa-a0-korjattu-vaatimukset))]
        [:dd (l (if a0-fulfilled? :kylla :ei))]]
       [:div
        [:dt (l :tayttaa-a-plus-luokan-vaatimukset)]
        [:dd (if tayttaa-a-plus-viimeisen-vaiheen-jalkeen (l :kylla) (l :ei))]]]
      [:div {:class "vaatimukset-selitteet-box"}
       [:div {:class "vaatimukset-selitteet"}
-       [:div (loc/with-subscripts (l :a0-korjattu-selite))]
+       [:div (loc/with-subscript (l :a0-korjattu-selite))]
        [:div (l :a-plus-selite)]]]]))

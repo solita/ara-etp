@@ -1,4 +1,4 @@
-(ns solita.etp.service.energiatodistus-pdf.toimenpide_ehdotukset
+(ns solita.etp.service.energiatodistus-pdf.toimenpide-ehdotukset
   (:require
     [solita.etp.service.localization :as loc]
     [solita.common.formats :as formats]))
@@ -25,8 +25,8 @@
        [:th.header-unit (str (l :kwh-vuosi))]
        [:th.header-unit (str (l :kwh-vuosi))]
        [:th.header-unit (str (l :kwh-vuosi))]
-       [:th.header-unit (str (l :kwhE-m2-vuosi ))]
-       [:th.header-unit (str (l :kgCO2ekv/vuosi ))]]]
+       [:th.header-unit (loc/with-subscript (l :kwhE-m2-vuosi))]
+       [:th.header-unit (loc/with-subscript (l :kgCO2ekv/vuosi))]]]
 
      [:tbody
       (map
