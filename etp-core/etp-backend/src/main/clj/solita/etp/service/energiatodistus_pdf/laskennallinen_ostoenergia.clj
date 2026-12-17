@@ -68,7 +68,7 @@
             (-> energiatodistus (get-in [:tulokset :kaytettavat-energiamuodot :fossiilinen-polttoaine-kerroin]) (fmt 2))
             (-> energiatodistus (get-in [:tulokset :kaytettavat-energiamuodot :kaukojaahdytys-kerroin]) (fmt 2))]}
       {:dt (l :energiakulutus)
-       :dd [(l :kwhE-m2-vuosi)
+       :dd [(loc/with-subscript (l :kwhE-m2-vuosi))
             painotettu-kaukolampo
             painotettu-sahko
             painotettu-uusutuva
@@ -87,7 +87,7 @@
         [:span {:class "value"}
          (-> energiatodistus :tulokset :kasvihuonepaastot-nettoala (fmt 2))]
         [:span " "]
-        [:span {:class "unit"} (l :kgCO2ekv-m2/vuosi)]]]
+        [:span {:class "unit"} (loc/with-subscript (l :kgCO2ekv-m2/vuosi))]]]
       [:div
        [:dt (str (l :uusiutuva-energian-osuus) ":")]
        [:dd
@@ -99,4 +99,4 @@
        [:dd
         [:span {:class "value"} (ilmastoselvitys/gwp-value-for-etusivu energiatodistus)]
         [:span " "]
-        [:span {:class "unit"} (l :kgCO2ekv-m2)]]]]]))
+        [:span {:class "unit"} (loc/with-subscript (l :kgCO2ekv-m2))]]]]]))

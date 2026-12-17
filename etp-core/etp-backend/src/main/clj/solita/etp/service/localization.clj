@@ -279,7 +279,7 @@
         :kwh-vuosi                         "kWh/år"
         :prosenttia                        "%"
         :euroa-vuosi                       "€/år"
-        :tco2ekv-vuosi                     "tCO2ekv/år"
+        :tco2ekv-vuosi                     "tCO_{2}ekv/år"
         :katso-hinnat-info                 "* Katso Vaiheistuksen yhteenveto -sivulta laskennassa käytetyt energian hinnat. (sv)"
 
         ;; Vaiheistuksen yhteenveto
