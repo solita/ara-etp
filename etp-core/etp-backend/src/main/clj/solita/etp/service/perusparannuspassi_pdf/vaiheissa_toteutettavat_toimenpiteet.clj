@@ -140,7 +140,7 @@
         [:tr
          [:th {:class "ppp-vaihe-row-header" :scope "row"} label]
          [:td {:class "ppp-vaihe-cell ppp-vaihe-value-cell"} (or value "-")]
-         [:td {:class "ppp-vaihe-cell ppp-vaihe-unit-cell"} unit]])]
+         [:td {:class "ppp-vaihe-cell ppp-vaihe-unit-cell"} (loc/with-subscript unit)]])]
      [:p {:class "ppp-vaihe-kustannukset-info"} (l :katso-hinnat-info)]]))
 
 (defn render-page [params vaihe-nro]

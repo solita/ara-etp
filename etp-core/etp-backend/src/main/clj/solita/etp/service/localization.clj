@@ -2,42 +2,26 @@
   (:require
     [solita.etp.service.luokittelu :as luokittelu-service]))
 
-(defn with-subscripts [text]
-  (let [matcher (re-matcher #"_([\p{L}\p{N}]+)" text)]
-    (loop [start 0
-           children []]
-      (if (.find matcher)
-        (recur (.end matcher)
-               (cond-> children
-                 (< start (.start matcher))
-                 (conj (subs text start (.start matcher)))
+(defn with-subscript
+  "Converts `_{text}` occurrences into subscript elements."
+  [text]
+  (when text
+    (let [matcher (re-matcher #"_\{([^}]*)\}" text)]
+      (loop [start 0
+             children []]
+        (if (.find matcher)
+          (recur (.end matcher)
+                 (cond-> children
+                   (< start (.start matcher))
+                   (conj (subs text start (.start matcher)))
 
-                 true
-                 (conj [:sub (.group matcher 1)])))
-        (if (seq children)
-          (cond-> (into [:span] children)
-            (< start (count text))
-            (conj (subs text start)))
-          text)))))
-
-  (defn with-subscript [text]
-      (when text
-        (let [matcher (re-matcher #"<sub>([^<]*)</sub>" text)]
-          (loop [start 0
-                 children []]
-            (if (.find matcher)
-              (recur (.end matcher)
-                     (cond-> children
-                       (< start (.start matcher))
-                       (conj (subs text start (.start matcher)))
-
-                       true
-                       (conj [:span.unit-subscript (.group matcher 1)])))
-              (if (seq children)
-                (cond-> (into [:span] children)
-                  (< start (count text))
-                  (conj (subs text start)))
-                text))))))
+                   true
+                   (conj [:sub (.group matcher 1)])))
+          (if (seq children)
+            (cond-> (into [:span] children)
+              (< start (count text))
+              (conj (subs text start)))
+            text))))))
 
 (def ppp-pdf-localization
   {:fi {:rakennuksen-nimi                  "Rakennuksen nimi"
@@ -94,11 +78,11 @@
         :perusparannuspassin-tunnus-footer "Perusparannuspassin tunnus"
 
         ;; Requirements fulfillment
-        :tayttaa-a0-korjattu-vaatimukset   "Täyttää A0_korjattu vaatimukset"
+        :tayttaa-a0-korjattu-vaatimukset   "Täyttää A0_{korjattu} vaatimukset"
         :tayttaa-a-plus-luokan-vaatimukset "Täyttää A+ -luokan vaatimukset"
         :kylla                             "Kyllä"
         :ei                                "Ei"
-        :a0-korjattu-selite                "A0_korjattu on päästötön rakennus"
+        :a0-korjattu-selite                "A0_{korjattu} on päästötön rakennus"
         :a-plus-selite                     "A+ rakennus on erittäin energiatehokas, päästötön ja energiapositiivinen"
         :toimenpide-ehdotukset             "Toimenpide-ehdotukset"
 
@@ -156,7 +140,7 @@
         :kwh-vuosi                         "kWh/vuosi"
         :prosenttia                        "%"
         :euroa-vuosi                       "€/vuosi"
-        :tco2ekv-vuosi                     "tCO<sub>2</sub>ekv/vuosi"
+        :tco2ekv-vuosi                     "tCO_{2}ekv/vuosi"
         :katso-hinnat-info                 "* Katso Vaiheistuksen yhteenveto -sivulta laskennassa käytetyt energian hinnat."
 
         ;; Vaiheistuksen yhteenveto
@@ -234,11 +218,11 @@
         :perusparannuspassin-tunnus-footer "Grundrenoveringspassets beteckning"
 
         ;; Requirements fulfillment
-        :tayttaa-a0-korjattu-vaatimukset   "Täyttää A0_korjattu vaatimukset (sv)"
+        :tayttaa-a0-korjattu-vaatimukset   "Täyttää A0_{korjattu} vaatimukset (sv)"
         :tayttaa-a-plus-luokan-vaatimukset "Uppfyller A+-klassens krav"
         :kylla                             "Ja"
         :ei                                "Nej"
-        :a0-korjattu-selite                "A0_korjattu on päästötön rakennus (sv)"
+        :a0-korjattu-selite                "A0_{korjattu} on päästötön rakennus (sv)"
         :a-plus-selite                     "A+ byggnad är mycket energieffektiv, utsläppsfri och energipositiv"
         :toimenpide-ehdotukset             "Åtgärdsförslag"
 
@@ -358,8 +342,8 @@
                                                     reagoimaan ulkoisiin signaaleihin mukauttaen energiankäyttöään, tuotantoaan ja varastointiaan."
         :a0-merkinta-ei-teksti                     "Rakennus ei täytä päästöttömälle rakennukselle asetettuja vaatimuksia"
         :a0-merkinta-a0-teksti                     "Rakennus täyttää uuden päästöttömän rakennuksen vaatimukset, A0"
-        :a0-merkinta-a0-korjattu-teksti             "Rakennus täyttää korjatun päästöttömän rakennuksen vaatimukset, A0_korjattu"
-        :a0-merkinta-a0-mpr-teksti                 "Rakennus täyttää uuden päästöttömän massiivipuurakennuksen vaatimukset, A0_MPR"
+        :a0-merkinta-a0-korjattu-teksti             "Rakennus täyttää korjatun päästöttömän rakennuksen vaatimukset, A0_{korjattu}"
+        :a0-merkinta-a0-mpr-teksti                 "Rakennus täyttää uuden päästöttömän massiivipuurakennuksen vaatimukset, A0_{MPR}"
         :eluku-otsikko                              "E-luku"
         :e-luku                                     "E-luku"
         :eluku-teksti                               "Perustuu rakennuksen laskennalliseen energiankulutukseen ja energiamuotojen kertoimiin.\n
@@ -440,10 +424,10 @@
                                                      vähentää energiankäytön kasvihuonekaasupäästöjä. Vaikutukset arvioidaan rakennuksen vakioidulla käytöllä."
         :huomiot-ymparys-otsikko                    "Huomiot – ulkoseinät, ulko-ovet ja ikkunat"
         :te-toimenpide-muutokset                    "Toimenpide-ehdotukset ja arvioidut muutokset"
-        :kwhE-m2-vuosi                              "kWh<sub>E</sub>/m²/vuosi"
-        :kgCO2ekv/vuosi                             "kgCO<sub>2</sub>ekv/vuosi"
-        :kgCO2ekv-m2/vuosi                          "kgCO<sub>2</sub>ekv/m²/vuosi"
-        :kgCO2ekv-m2                                "kgCO<sub>2</sub>ekv/m²"
+        :kwhE-m2-vuosi                              "kWh_{E}/m²/vuosi"
+        :kgCO2ekv/vuosi                             "kgCO_{2}ekv/vuosi"
+        :kgCO2ekv-m2/vuosi                          "kgCO_{2}ekv/m²/vuosi"
+        :kgCO2ekv-m2                                "kgCO_{2}ekv/m²"
         :te-lampo-muutos                            "Lämpö,\nostoenergian\nmuutos"
         :te-sahko-muutos                            "Sähkö,\nostoenergian\nmuutos"
         :te-jaahdytyden-muutos                      "Jäähdytys,\nostoenergian\nmuutos"
@@ -583,8 +567,8 @@
                                                      reagoimaan ulkoisiin signaaleihin mukauttaen energiankäyttöään, tuotantoaan ja varastointiaan. (sv)"
         :a0-merkinta-ei-teksti                     "Rakennus ei täytä päästöttömälle rakennukselle asetettuja vaatimuksia (sv)"
         :a0-merkinta-a0-teksti                     "Rakennus täyttää uuden päästöttömän rakennuksen vaatimukset, A0 (sv)"
-        :a0-merkinta-a0-korjattu-teksti             "Rakennus täyttää korjatun päästöttömän rakennuksen vaatimukset, A0_korjattu (sv)"
-        :a0-merkinta-a0-mpr-teksti                 "Rakennus täyttää uuden päästöttömän massiivipuurakennuksen vaatimukset, A0_MPR (sv)"
+        :a0-merkinta-a0-korjattu-teksti             "Rakennus täyttää korjatun päästöttömän rakennuksen vaatimukset, A0_{korjattu} (sv)"
+        :a0-merkinta-a0-mpr-teksti                 "Rakennus täyttää uuden päästöttömän massiivipuurakennuksen vaatimukset, A0_{MPR} (sv)"
         :eluku-otsikko                              "E-luku (sv)"
         :e-luku                                     "E-luku (sv)"
         :eluku-teksti                               "Perustuu rakennuksen laskennalliseen energiankulutukseen ja energiamuotojen kertoimiin.\n
@@ -719,8 +703,8 @@
         :uusiutuva-energia-table                    "Uusiutuva energia (sv)"
         :kwh-vuosi                                  "kWh/vuosi (sv)"
         :kwh-m2-vuosi                               "kWh/m²/vuosi (sv)"
-        :kwhE-m2-vuosi                              "kWh<sub>E</sub>/m²/år"
-        :kgCO2ekv/vuosi                             "kgCO<sub>2</sub>ekv/år"
+        :kwhE-m2-vuosi                              "kWh_{E}/m²/år"
+        :kgCO2ekv/vuosi                             "kgCO_{2}ekv/år"
         :toteutunut-ostoenergia-info                "Toteutunutta ostoenergiankulutusta ei voi verrata laskennalliseen ostoenergiankulutukseen. Toteutunut kulutus perustuu rakennuksen todellisiin energialaskuihin ja vaihtelee mm. rakennuksen sijainnin, käyttäjämäärän, käyttötottumusten ja sääolojen mukaan. Se voi myös sisältää kulutuksia, joita ei huomioida laskennallisessa tarkastelussa. Uusiutuvan energian osalta on ilmoitettu koko vuosituotanto. (sv)"
         :keskeiset-toimenpiteet-otsikko             "Keskeiset toimenpiteet rakennuksen E-luvun parantamiseksi (sv)"
         :ei-koske-teksti                            "Ei koske uutta rakennusta, laajamittaisesti perusparannettavaa rakennusta, vähintään A-luokkaan kuuluvaa rakennusta tai rakennusta, jolla on perusparannuspassi. (sv)"
