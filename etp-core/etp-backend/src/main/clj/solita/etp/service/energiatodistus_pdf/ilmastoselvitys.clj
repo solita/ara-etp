@@ -83,8 +83,8 @@
 
 (defn- row-label-with-unit
   "Render a row label with unit text on a second line."
-  [label]
-  [:div label [:br] [:span {:class "is-unit"} "kgCO" [:sub "2"] "ekv/m²"]])
+  [l label-key]
+  [:div (l label-key) [:br] [:span {:class "is-unit"} (loc/with-subscript (l :kgCO2ekv-m2))]])
 
 (defn- hiilijalanjalki-table
   "Render the hiilijalanjälki table with rakennus and rakennuspaikka as rows
@@ -104,9 +104,9 @@
             (conj (mapv (fn [[label-key _]] (th-header (l label-key))) col-defs)
                   (th-header (l :is-yhteensa))))]
      [:tbody
-      (gwp-data-row (row-label-with-unit (l :is-rakennus)) rakennus field-keys
+      (gwp-data-row (row-label-with-unit l :is-rakennus) rakennus field-keys
                     (:yhteensa rakennus))
-      (gwp-data-row (row-label-with-unit (l :is-rakennuspaikka)) rakennuspaikka field-keys
+      (gwp-data-row (row-label-with-unit l :is-rakennuspaikka) rakennuspaikka field-keys
                     (:yhteensa rakennuspaikka))]]))
 
 (defn- hiilikadenjalki-table
@@ -127,8 +127,8 @@
       (into [:tr [:th.empty]]
             (mapv (fn [[label-key _]] (th-header (l label-key))) col-defs))]
      [:tbody
-      (gwp-data-row (row-label-with-unit (l :is-rakennus)) rakennus field-keys)
-      (gwp-data-row (row-label-with-unit (l :is-rakennuspaikka)) rakennuspaikka field-keys)]]))
+      (gwp-data-row (row-label-with-unit l :is-rakennus) rakennus field-keys)
+      (gwp-data-row (row-label-with-unit l :is-rakennuspaikka) rakennuspaikka field-keys)]]))
 
 (defn ilmastoselvitys-page-content
   "Generate the ilmastoselvitys page content as a Hiccup data structure."
