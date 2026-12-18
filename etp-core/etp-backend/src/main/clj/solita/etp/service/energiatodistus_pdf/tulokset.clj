@@ -54,14 +54,14 @@
         [:th {:class "tulokset-th" :style "text-align:left;"} "\u00a0"]
         [:th {:class "tulokset-th-sub"} (l :kwh-vuosi)]
         [:th {:class "tulokset-th-sub"} (l :kwh-m2-vuosi)]
-        [:th {:class "tulokset-th-sub"} (l :kwh-vuosi)]
+        [:th {:class "tulokset-th-sub"} (loc/with-subscript (l :kwhE-vuosi))]
         [:th {:class "tulokset-th-sub"} (loc/with-subscript (l :kwhE-m2-vuosi))]]]
       [:tbody
        (ostoenergia-row (l :kaukolampo-table) energiamuoto "kaukolampo")
        (ostoenergia-row (l :sahko-table) energiamuoto "sahko")
        (ostoenergia-row (l :uusiutuva-polttoaine-table) energiamuoto "uusiutuva-polttoaine")
        (ostoenergia-row (l :fossiilinen-polttoaine-table) energiamuoto "fossiilinen-polttoaine")
-       (ostoenergia-row (l :kaukojaahdytys-table) energiamuoto "kaukojaahdytys")
+       (ostoenergia-row (l :kaukojaahdytys-table-tulokset) energiamuoto "kaukojaahdytys")
        [:tr
         [:td {:class "tulokset-label"} (l :tulokset-yhteensa)]
         [:td {:class "num"} (fmt-summa (:summa energiamuoto))]

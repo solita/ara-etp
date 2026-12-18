@@ -1042,13 +1042,17 @@ div#etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
     margin: 2px 0 3px;
 }
 
+.tulokset-section h3 {
+    margin-bottom: 1px;
+}
+
 .tulokset-table {
     width: 100%;
     border-collapse: collapse;
     border-spacing: 0;
     table-layout: fixed;
     margin-top: 0;
-    margin-bottom: 8px;
+    margin-bottom: 5px;
     page-break-inside: avoid;
 }
 
@@ -1095,6 +1099,11 @@ span.tulokset-th-unit {
     border-bottom: none;
     padding-bottom: 1px;
     padding-top: 1px;
+    vertical-align: bottom;
+}
+
+.tulokset-ostoenergia-table thead th {
+    padding-bottom: 5px;
 }
 
 .tulokset-th {
