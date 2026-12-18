@@ -892,6 +892,7 @@ div#etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
     border-bottom: none;
     padding-bottom: 1px;
     padding-top: 1px;
+    vertical-align: bottom;
 }
 
 .lahtotiedot-th {
