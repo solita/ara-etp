@@ -66,7 +66,7 @@
 
 <style type="text/postcss">
   .et-table--thead .et-table--th {
-    hyphens: auto;
+    hyphens: manual;
     @apply overflow-hidden text-sm;
   }
 </style>
