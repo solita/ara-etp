@@ -453,6 +453,7 @@
         :te-suositukset-otsikko                     "Suosituksia rakennuksen käyttöön ja ylläpitoon (ei vaikuta E-lukuun)"
 
         :lisamerkintoja-otsikko                     "Lisämerkintöjä"
+        :lisamerkintoja-yksinkertaistettu-paivitys  "Tämä energiatodistus on päivitetty yksinkertaistetun menettelyn mukaisesti. Päivitys ei vaikuta todistuksen voimassaoloaikaan."
         :lisatietoja-otsikko                        "Lisätietoja energiatehokkuudesta"
         :lisatietoja-ehto                           "Jos rakennuksen energialuokka on C- tai sitä huonompi, ota yhteyttä energianeuvontaan:"
         :lisatietoja-energia-tiedot                 "Tietoa toimista parantaa energiatehokkuutta ja lisätä uusiutuvan energiankäyttöä sekä neuvoja asiantuntijoilta:"
@@ -675,6 +676,7 @@
         :te-suositukset-otsikko                     "Suosituksia rakennuksen käyttöön ja ylläpitoon (ei vaikuta E-lukuun) (sv)"
 
         :lisamerkintoja-otsikko                     "Lisämerkintöjä (sv)"
+        :lisamerkintoja-yksinkertaistettu-paivitys  "Tämä energiatodistus on päivitetty yksinkertaistetun menettelyn mukaisesti. Päivitys ei vaikuta todistuksen voimassaoloaikaan. (sv)"
         :lisatietoja-otsikko                        "Lisätietoja energiatehokkuudesta (sv)"
         :lisatietoja-ehto                           "Jos rakennuksen energialuokka on C- tai sitä huonompi, ota yhteyttä energianeuvontaan: (sv)"
         :lisatietoja-energia-tiedot                 "Tietoa toimista parantaa energiatehokkuutta ja lisätä uusiutuvan energiankäyttöä sekä neuvoja asiantuntijoilta: (sv)"

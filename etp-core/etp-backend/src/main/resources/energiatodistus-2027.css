@@ -992,6 +992,8 @@ div#etusivu-yleistiedot dl.table-description-list div.etusivu-yleistiedot-last-r
 .lisatietoja {
     position: absolute;
     bottom: 0;
+    left: 0;
+    right: 0;
 }
 
 .lisatietoja p {
