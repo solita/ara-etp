@@ -177,9 +177,7 @@ set
     is$hiilikadenjalki$rakennuspaikka$kierratys = null,
     is$hiilikadenjalki$rakennuspaikka$ylimaarainen_uusiutuvaenergia = null,
     is$hiilikadenjalki$rakennuspaikka$hiilivarastovaikutus = null,
-    is$hiilikadenjalki$rakennuspaikka$karbonatisoituminen = null,
-    is$hiilikadenjalki$rakennus$hyodyntaminen_energiana = null,
-    is$hiilikadenjalki$rakennuspaikka$hyodyntaminen_energiana = null
+    is$hiilikadenjalki$rakennuspaikka$karbonatisoituminen = null
 where id = :id;
 
 -- name: reset-kaukolampo-energiamuotokerroin!
