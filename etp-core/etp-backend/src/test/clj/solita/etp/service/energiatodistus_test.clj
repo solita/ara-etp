@@ -372,9 +372,7 @@
                  (assoc-in [:ilmastoselvitys :hiilikadenjalki :rakennuspaikka :kierratys] 1)
                  (assoc-in [:ilmastoselvitys :hiilikadenjalki :rakennuspaikka :ylimaarainen-uusiutuvaenergia] 1)
                  (assoc-in [:ilmastoselvitys :hiilikadenjalki :rakennuspaikka :hiilivarastovaikutus] 1)
-                 (assoc-in [:ilmastoselvitys :hiilikadenjalki :rakennuspaikka :karbonatisoituminen] 1)
-                 (assoc-in [:ilmastoselvitys :hiilikadenjalki :rakennus :hyodyntaminen-energiana] 1)
-                 (assoc-in [:ilmastoselvitys :hiilikadenjalki :rakennuspaikka :hyodyntaminen-energiana] 1))]
+                 (assoc-in [:ilmastoselvitys :hiilikadenjalki :rakennuspaikka :karbonatisoituminen] 1))]
     (service/update-energiatodistus! db whoami et-id update)
     (energiatodistus-test-data/sign! et-id laatija-id true)
     (let [signed (service/find-energiatodistus db et-id)]
@@ -398,9 +396,7 @@
       (t/is (nil? (get-in signed [:ilmastoselvitys :hiilikadenjalki :rakennus :kierratys])))
       (t/is (nil? (get-in signed [:ilmastoselvitys :hiilikadenjalki :rakennus :ylimaarainen-uusiutuvaenergia])))
       (t/is (nil? (get-in signed [:ilmastoselvitys :hiilikadenjalki :rakennuspaikka :hiilivarastovaikutus])))
-      (t/is (nil? (get-in signed [:ilmastoselvitys :hiilikadenjalki :rakennuspaikka :karbonatisoituminen])))
-      (t/is (nil? (get-in signed [:ilmastoselvitys :hiilikadenjalki :rakennus :hyodyntaminen-energiana])))
-      (t/is (nil? (get-in signed [:ilmastoselvitys :hiilikadenjalki :rakennuspaikka :hyodyntaminen-energiana]))))))
+      (t/is (nil? (get-in signed [:ilmastoselvitys :hiilikadenjalki :rakennuspaikka :karbonatisoituminen]))))))
 
 (t/deftest signing-with-finnish-removes-swedish-fields-in-energiatodistus
   (let [{:keys [laatijat]} (test-data-set)

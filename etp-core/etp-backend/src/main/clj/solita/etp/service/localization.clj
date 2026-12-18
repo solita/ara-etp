@@ -503,18 +503,17 @@
         :luokka-ja-teksti                           "ja"
 
         ;; Ilmastoselvitys
-        :ilmastoselvitys-otsikko                    "Hiilijalanjälki ja hiilikädenjälki (GWP*)"
+        :ilmastoselvitys-otsikko                    "Hiilijalanjälki ja hiilikädenjälki (GWP)"
         :is-hiilijalanjalki-otsikko                 "Hiilijalanjälki"
         :is-rakennustuotteiden-valmistus            "Rakennus-\ntuotteiden \nvalmistus \nA1-A3"
         :is-kuljetukset-tyomaavaihe                 "Kuljetukset ja työmaa\u00adtoiminnot\nA4-A5"
-        :is-rakennustuotteiden-vaihdot              "Tuotteiden käyttö rakennuksessa, kunnossapito, korjaukset ja rakennustuot\u00ADteiden vaihdot\nB1-B4"
+        :is-rakennustuotteiden-vaihdot              "Rakennustuot-teiden vaihdot \nB4"
         :is-energiankaytto                          "Energian\nkäyttö \nB6"
         :is-purkuvaihe                              "Purkuvaihe \nC1-C4"
         :is-yhteensa                                "Yhteensä"
         :is-hiilikadenjalki-otsikko                 "Hiilikädenjälki"
-        :is-uudelleenkaytto                         "Uudelleen-\nkäyttö"
+        :is-uudelleenkaytto                         "Uudelleenkäyttö"
         :is-kierratys                               "Kierrätys"
-        :is-hyodyntaminen-energiana                 "Hyödyntämi-\nnen energiana"
         :is-ylimaarainen-uusiutuvaenergia           "Ylimääräinen uusiutuva energia"
         :is-hiilivarastovaikutus                    "Tuotteiden \nhiilivarasto-\nvaikutus"
         :is-karbonatisoituminen                     "Karbonati-\nsoituminen"
@@ -524,10 +523,9 @@
         :is-laatija                                 "Ilmastoselvityksen laatija"
         :is-laadintaperuste                         "Ilmastoselvitys koskee"
         :is-yksikko                                 "kgCO2e/m²"
-        :is-intro-teksti                            "Tarkemmat hiilijalanjälki- ja hiilikädenjälkitiedot löytyvät ilmastoselvityksestä. Ilmastoselvitys koskee uusia rakennuksia. Rakennuksille, jotka perusparannetaan A+ -luokkaan on suositeltavaa laatia ilmastoselvitys, koska niistä on ilmoitettava vastaavat tiedot. Ilmastoselvityksen laatija vastaa tietojen oikeellisuudesta."
+        :is-intro-teksti                            "Tarkemmat hiilijalanjälki- ja hiilikädenjälkitiedot löytyvät ilmastoselvityksestä. Ilmastoselvitys koskee uusia rakennuksia sekä rakennuksia, jotka perusparannetaan A+-luokkaan. Ilmastoselvityksen laatija vastaa tiedon oikeellisuudesta."
         :is-hiilijalanjalki-teksti                  "Rakennuksen ja rakennuspaikan hiilijalanjälki kuvaa negatiiviset ilmastovaikutukset. Hiilijalanjäljessä otetaan huomioon rakentaminen, käyttö ja käytön jälkeinen aika ja kuvataan niiden aikana aiheutuneet kasvihuonekaasupäästöt."
         :is-hiilikadenjalki-teksti                  "Rakennuksen ja rakennuspaikan hiilikädenjälki kuvaa positiiviset ilmastovaikutukset. Hiilikädenjäljessä otetaan huomioon rakentaminen, käyttö ja käytön jälkeinen aika ja kuvataan niiden aikana vältetyt ja poistetut kasvihuonekaasupäästöt. Hiilikädenjälkeä ei voi summata hiilijalanjäljen kanssa."
-        :is-gwp-selite                              "*GWP = Elinkaarenaikainen ilmakehän lämmitysvaikutuspotentiaali."
    }
 
    :sv {:kylla                                      "Ja"
@@ -730,18 +728,17 @@
         :luokka-ja-teksti                           "ja (sv)"
 
         ;; Ilmastoselvitys page
-        :ilmastoselvitys-otsikko                    "Hiilijalanjälki ja hiilikädenjälki (GWP*) (sv)"
+        :ilmastoselvitys-otsikko                    "Hiilijalanjälki ja hiilikädenjälki (GWP) (sv)"
         :is-hiilijalanjalki-otsikko                 "Hiilijalanjälki (sv)"
         :is-rakennustuotteiden-valmistus            "Rakennustuotteiden valmistus (sv)"
         :is-kuljetukset-tyomaavaihe                 "Kuljetukset ja työmaa (sv)"
-        :is-rakennustuotteiden-vaihdot              "Tuotteiden käyttö rakennuksessa, kunnossapito, korjaukset ja rakennustuot\u00ADteiden vaihdot\nB1-B4 (sv)"
+        :is-rakennustuotteiden-vaihdot              "Rakennustuot-teiden vaihdot \nB4 (sv)"
         :is-energiankaytto                          "Energiankäyttö (sv)"
         :is-purkuvaihe                              "Purkuvaihe (sv)"
         :is-yhteensa                                "Yhteensä (sv)"
         :is-hiilikadenjalki-otsikko                 "Hiilikädenjälki (sv)"
         :is-uudelleenkaytto                         "Uudelleenkäyttö (sv)"
         :is-kierratys                               "Kierrätys (sv)"
-        :is-hyodyntaminen-energiana                 "Hyödyntäminen energiana (sv)"
         :is-ylimaarainen-uusiutuvaenergia           "Ylimääräinen uusiutuva energia (sv)"
         :is-hiilivarastovaikutus                    "Hiilivarastovaikutus (sv)"
         :is-karbonatisoituminen                     "Karbonatisoituminen (sv)"
@@ -755,10 +752,9 @@
         :is-yritys-postitoimipaikka                 "Postitoimipaikka (sv)"
         :is-laadintaperuste                         "Ilmastoselvitys koskee (sv)"
         :is-yksikko                                 "kgCO2e/m² (sv)"
-        :is-intro-teksti                            "Tarkemmat hiilijalanjälki- ja hiilikädenjälkitiedot löytyvät ilmastoselvityksestä. Ilmastoselvitys koskee uusia rakennuksia. Rakennuksille, jotka perusparannetaan A+ -luokkaan on suositeltavaa laatia ilmastoselvitys, koska niistä on ilmoitettava vastaavat tiedot. Ilmastoselvityksen laatija vastaa tietojen oikeellisuudesta. (sv)"
+        :is-intro-teksti                            "Tarkemmat hiilijalanjälki- ja hiilikädenjälkitiedot löytyvät ilmastoselvityksestä. Ilmastoselvitys koskee uusia rakennuksia sekä rakennuksia, jotka perusparannetaan A+-luokkaan. Ilmastoselvityksen laatija vastaa tiedon oikeellisuudesta. (sv)"
         :is-hiilijalanjalki-teksti                  "Rakennuksen ja rakennuspaikan hiilijalanjälki kuvaa negatiiviset ilmastovaikutukset. Hiilijalanjäljessä otetaan huomioon rakentaminen, käyttö ja käytön jälkeinen aika ja kuvataan niiden aikana aiheutuneet kasvihuonekaasupäästöt. (sv)"
         :is-hiilikadenjalki-teksti                  "Rakennuksen ja rakennuspaikan hiilikädenjälki kuvaa positiiviset ilmastovaikutukset. Hiilikädenjäljessä otetaan huomioon rakentaminen, käyttö ja käytön jälkeinen aika ja kuvataan niiden aikana vältetyt ja poistetut kasvihuonekaasupäästöt. Hiilikädenjälkeä ei voi summata hiilijalanjäljen kanssa. (sv)"
-        :is-gwp-selite                              "*GWP = Elinkaarenaikainen ilmakehän lämmitysvaikutuspotentiaali. (sv)"
         }})
 
 

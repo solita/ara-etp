@@ -1257,18 +1257,19 @@ span.tulokset-th-unit {
     vertical-align: bottom;
 }
 
+.ilmastoselvitys table thead > tr > th {
+    vertical-align: bottom;
+}
+
+.ilmastoselvitys table.is-hiilikadenjalki th:last-child,
+.ilmastoselvitys table.is-hiilikadenjalki td:last-child {
+    width: 16.6%;
+}
+
 .ilmastoselvitys th.is-otsikko:nth-child(2) {
     border-left: none;
 }
 
 .ilmastoselvitys .is-unit {
     font-weight: normal;
-}
-
-.ilmastoselvitys .is-gwp-selite {
-    color: #263040;
-    position: absolute;
-    bottom: 19.9mm;
-    left: 7mm;
-    right: 7mm;
 }

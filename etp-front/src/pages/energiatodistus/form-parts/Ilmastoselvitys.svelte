@@ -45,7 +45,6 @@
   const kadenjalkiFields = [
     'uudelleenkaytto',
     'kierratys',
-    'hyodyntaminen-energiana',
     'ylimaarainen-uusiutuvaenergia',
     'hiilivarastovaikutus',
     'karbonatisoituminen'
@@ -67,7 +66,7 @@
 
 <style type="text/postcss">
   .et-table--thead .et-table--th {
-    hyphens: auto;
+    hyphens: manual;
     @apply overflow-hidden text-sm;
   }
 </style>

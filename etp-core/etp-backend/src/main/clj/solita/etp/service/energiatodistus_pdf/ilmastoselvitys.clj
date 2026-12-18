@@ -117,7 +117,6 @@
         rakennuspaikka (:rakennuspaikka hiilikadenjalki)
         col-defs [[:is-uudelleenkaytto :uudelleenkaytto]
                   [:is-kierratys :kierratys]
-                  [:is-hyodyntaminen-energiana :hyodyntaminen-energiana]
                   [:is-ylimaarainen-uusiutuvaenergia :ylimaarainen-uusiutuvaenergia]
                   [:is-hiilivarastovaikutus :hiilivarastovaikutus]
                   [:is-karbonatisoituminen :karbonatisoituminen]]
@@ -145,5 +144,4 @@
      (hiilijalanjalki-table (:hiilijalanjalki ilmastoselvitys) l)
      [:h3 (l :is-hiilikadenjalki-otsikko)]
      [:p {:class "is-description"} (l :is-hiilikadenjalki-teksti)]
-     (hiilikadenjalki-table (:hiilikadenjalki ilmastoselvitys) l)
-     [:div {:class "is-gwp-selite"} (l :is-gwp-selite)]]))
+     (hiilikadenjalki-table (:hiilikadenjalki ilmastoselvitys) l)]))

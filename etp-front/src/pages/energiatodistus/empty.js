@@ -390,7 +390,6 @@ export const energiatodistus2027 = _ =>
           rakennus: {
             uudelleenkaytto: ValidNone(),
             kierratys: ValidNone(),
-            'hyodyntaminen-energiana': ValidNone(),
             'ylimaarainen-uusiutuvaenergia': ValidNone(),
             hiilivarastovaikutus: ValidNone(),
             karbonatisoituminen: ValidNone()
@@ -398,7 +397,6 @@ export const energiatodistus2027 = _ =>
           rakennuspaikka: {
             uudelleenkaytto: ValidNone(),
             kierratys: ValidNone(),
-            'hyodyntaminen-energiana': ValidNone(),
             'ylimaarainen-uusiutuvaenergia': ValidNone(),
             hiilivarastovaikutus: ValidNone(),
             karbonatisoituminen: ValidNone()

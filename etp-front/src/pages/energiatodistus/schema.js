@@ -440,7 +440,6 @@ export const v2027 = R.compose(
         rakennus: {
           uudelleenkaytto: AnyFloat,
           kierratys: AnyFloat,
-          'hyodyntaminen-energiana': AnyFloat,
           'ylimaarainen-uusiutuvaenergia': AnyFloat,
           hiilivarastovaikutus: AnyFloat,
           karbonatisoituminen: AnyFloat
@@ -448,7 +447,6 @@ export const v2027 = R.compose(
         rakennuspaikka: {
           uudelleenkaytto: AnyFloat,
           kierratys: AnyFloat,
-          'hyodyntaminen-energiana': AnyFloat,
           'ylimaarainen-uusiutuvaenergia': AnyFloat,
           hiilivarastovaikutus: AnyFloat,
           karbonatisoituminen: AnyFloat
