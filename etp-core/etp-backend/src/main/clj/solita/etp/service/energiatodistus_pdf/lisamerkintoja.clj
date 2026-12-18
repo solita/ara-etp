@@ -9,6 +9,8 @@
      [:h2 {:class "top-of-page"} (l :lisamerkintoja-otsikko)]
      [:div {:class "lisamerkintoja-separator"}]
      [:div {:class "lisamerkintoja-teksti"}
+      (when (:yksinkertaistettu-paivitysmenettely energiatodistus)
+        (str (h (l :lisamerkintoja-yksinkertaistettu-paivitys)) "\n\n"))
       (-> energiatodistus
           (get (case kieli
                  :fi :lisamerkintoja-fi
