@@ -61,7 +61,7 @@
        (ostoenergia-row (l :sahko-table) energiamuoto "sahko")
        (ostoenergia-row (l :uusiutuva-polttoaine-table) energiamuoto "uusiutuva-polttoaine")
        (ostoenergia-row (l :fossiilinen-polttoaine-table) energiamuoto "fossiilinen-polttoaine")
-       (ostoenergia-row (l :kaukojaahdytys-table) energiamuoto "kaukojaahdytys")
+       (ostoenergia-row (l :kaukojaahdytys-table-tulokset) energiamuoto "kaukojaahdytys")
        [:tr
         [:td {:class "tulokset-label"} (l :tulokset-yhteensa)]
         [:td {:class "num"} (fmt-summa (:summa energiamuoto))]
