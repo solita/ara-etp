@@ -45,7 +45,6 @@
   const kadenjalkiFields = [
     'uudelleenkaytto',
     'kierratys',
-    'hyodyntaminen-energiana',
     'ylimaarainen-uusiutuvaenergia',
     'hiilivarastovaikutus',
     'karbonatisoituminen'
