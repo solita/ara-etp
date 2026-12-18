@@ -1255,6 +1255,10 @@ span.tulokset-th-unit {
     vertical-align: bottom;
 }
 
+.ilmastoselvitys table thead > tr > th {
+    vertical-align: bottom;
+}
+
 .ilmastoselvitys th.is-otsikko:nth-child(2) {
     border-left: none;
 }
