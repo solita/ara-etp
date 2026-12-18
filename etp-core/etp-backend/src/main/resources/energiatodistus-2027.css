@@ -1097,6 +1097,10 @@ span.tulokset-th-unit {
     vertical-align: bottom;
 }
 
+.tulokset-ostoenergia-table thead th {
+    padding-bottom: 5px;
+}
+
 .tulokset-th {
     font-weight: bold;
     color: #263040;
