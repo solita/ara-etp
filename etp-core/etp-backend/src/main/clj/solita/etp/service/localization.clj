@@ -511,7 +511,7 @@
         :is-purkuvaihe                              "Purkuvaihe \nC1-C4"
         :is-yhteensa                                "Yhteensä"
         :is-hiilikadenjalki-otsikko                 "Hiilikädenjälki"
-        :is-uudelleenkaytto                         "Uudelleen-\nkäyttö"
+        :is-uudelleenkaytto                         "Uudelleenkäyttö"
         :is-kierratys                               "Kierrätys"
         :is-hyodyntaminen-energiana                 "Hyödyntämi-\nnen energiana"
         :is-ylimaarainen-uusiutuvaenergia           "Ylimääräinen uusiutuva energia"

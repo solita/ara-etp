@@ -1259,6 +1259,11 @@ span.tulokset-th-unit {
     vertical-align: bottom;
 }
 
+.ilmastoselvitys table.is-hiilikadenjalki th:last-child,
+.ilmastoselvitys table.is-hiilikadenjalki td:last-child {
+    width: 16.6%;
+}
+
 .ilmastoselvitys th.is-otsikko:nth-child(2) {
     border-left: none;
 }
