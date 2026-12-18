@@ -1094,6 +1094,7 @@ span.tulokset-th-unit {
     border-bottom: none;
     padding-bottom: 1px;
     padding-top: 1px;
+    vertical-align: bottom;
 }
 
 .tulokset-th {
