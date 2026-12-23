@@ -39,11 +39,11 @@
     (let [catalog (.getDocumentCatalog document)
           root (.getStructureTreeRoot catalog)
           elements (structure-elements root)
-          typed (fn [type] (filter #(= type (.getStructureType ^PDStructureElement %)) elements))]
+          typed (fn [type] (filterv #(= type (.getStructureType ^PDStructureElement %)) elements))]
       {:catalog (.getLanguage catalog)
        ;; A structure element without its own /Lang inherits the catalog language.
-       :document (map #(or (lang-of %) (.getLanguage catalog)) (typed "Document"))
-       :part (map lang-of (typed "Part"))})))
+       :document (mapv #(or (lang-of %) (.getLanguage catalog)) (typed "Document"))
+       :part (mapv lang-of (typed "Part"))})))
 
 (t/deftest energiatodistus-2027-pdf-language-test
   (let [laatija-id (laatija/insert-suomifi-laatija!
