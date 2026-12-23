@@ -62,15 +62,16 @@
      - :content - Hiccup data for the page body
      - :content-class - Optional additional CSS class for the page content
    - ppp-tunnus: The perusparannuspassi identifier (e.g., \"1234567\")
+   - kieli: Document language keyword (:fi or :sv), set as the HTML lang attribute
 
    Returns: hiccup data for the complete HTML document."
-  [pages ppp-tunnus l]
+  [pages ppp-tunnus l kieli]
   (let [total-pages (count pages)
         pages-html (map-indexed
                      (fn [idx page-data]
                        (render-page page-data (inc idx) total-pages ppp-tunnus))
                      pages)]
-    [:html
+    [:html {:lang (name kieli)}
      [:head
       [:meta {:charset "UTF-8"}]
       [:meta {:name "subject" :content (l :perusparannuspassi)}]
@@ -115,7 +116,7 @@
                  :content
                  [:div
                   (lisatietoja/lisatietoja params)]}])]
-    (generate-document-hiccup pages (:id perusparannuspassi) l)))
+    (generate-document-hiccup pages (:id perusparannuspassi) l kieli)))
 
 (defn- generate-perusparannuspassi-html [params]
   (hiccup/html (generate-perusparannuspassi-hiccup params)))

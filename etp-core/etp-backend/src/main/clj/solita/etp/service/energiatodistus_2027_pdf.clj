@@ -55,13 +55,13 @@
 
 (defn generate-document-hiccup
   "Generate hiccup data for complete HTML document for Energiatodistus 2027 PDF."
-  [pages et-tunnus l]
+  [pages et-tunnus l kieli]
   (let [total-pages (count pages)
         pages-html (map-indexed
                      (fn [idx page-data]
                        (render-page page-data (inc idx) total-pages et-tunnus l))
                      pages)]
-    [:html
+    [:html {:lang (name kieli)}
      [:head
       [:meta {:charset "UTF-8"}]
       [:meta {:name "subject" :content (l :energiatodistus)}]
@@ -111,7 +111,7 @@
                   [{:page-border? false
                     :content      (ilmastoselvitys/ilmastoselvitys-page-content params)}]
                   []))]
-    (generate-document-hiccup pages (:id energiatodistus) l)))
+    (generate-document-hiccup pages (:id energiatodistus) l kieli)))
 
 (defn generate-energiatodistus-html
   "Generate string of HTML, representing the ET2027 part of a PDF document
