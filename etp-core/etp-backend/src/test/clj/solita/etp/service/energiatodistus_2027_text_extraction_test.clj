@@ -33,9 +33,9 @@
                                                      {:energiatodistus-id energiatodistus-id})))
         original-html->pdf pdf-service/html->pdf
         rendered-html (atom nil)
-        pdf-path (with-redefs [pdf-service/html->pdf (fn [html-doc output-stream]
-                                                       (reset! rendered-html html-doc)
-                                                       (original-html->pdf html-doc output-stream))]
+        pdf-path (binding [pdf-service/html->pdf (fn [html-doc output-stream]
+                                                   (reset! rendered-html html-doc)
+                                                   (original-html->pdf html-doc output-stream))]
                    (energiatodistus-pdf-service/generate-et-pdf-as-file db
                                                                         whoami
                                                                         complete-energiatodistus
