@@ -10,7 +10,18 @@
     (com.openhtmltopdf.extend FSSupplier)
     (java.util EnumSet)
     (org.apache.pdfbox.multipdf PDFMergerUtility)
+    (org.apache.pdfbox.pdmodel PDDocument)
+    (org.apache.pdfbox.pdmodel.font PDType0Font)
+    (org.apache.fontbox.ttf TTFParser)
     (org.apache.pdfbox.io IOUtils RandomAccessReadBuffer)))
+
+(defn- add-font-gsub-disabled [builder ^PDDocument doc family font-resource font-weight font-style]
+  (let [ttf (doto (.parse (TTFParser.)
+                          (RandomAccessReadBuffer. ^InputStream (-> font-resource io/resource io/input-stream)))
+              (.setEnableGsub false))
+        font (PDType0Font/load doc ttf true)]
+    (.useFont builder (com.openhtmltopdf.pdfboxout.PDFontSupplier. font)
+              family (int font-weight) font-style true)))
 
 (defn- add-font [builder family font-resource font-weight font-style]
   (.useFont builder (reify FSSupplier
@@ -32,9 +43,11 @@
 
 (defn ^:dynamic html->pdf
   [html-doc output-stream]
-  (let [builder (PdfRendererBuilder.)]
+  (let [builder (PdfRendererBuilder.)
+        doc (PDDocument.)]
     (.useFastMode builder)
     (.withHtmlContent builder html-doc nil)
+    (.usePDDocument builder doc)
 
     (.usePdfAConformance builder PdfRendererBuilder$PdfAConformance/PDFA_1_A)
     (.usePdfUaAccessbility builder true)
@@ -44,10 +57,10 @@
     (add-font builder "roboto" "fonts/roboto/Roboto-Italic.ttf" 400 BaseRendererBuilder$FontStyle/ITALIC)
     (add-font builder "roboto" "fonts/roboto/Roboto-Regular.ttf" 400 BaseRendererBuilder$FontStyle/NORMAL)
 
-    (add-font builder "carlito" "fonts/carlito/Carlito-Bold.ttf" 700 BaseRendererBuilder$FontStyle/NORMAL)
-    (add-font builder "carlito" "fonts/carlito/Carlito-BoldItalic.ttf" 700 BaseRendererBuilder$FontStyle/ITALIC)
-    (add-font builder "carlito" "fonts/carlito/Carlito-Italic.ttf" 400 BaseRendererBuilder$FontStyle/ITALIC)
-    (add-font builder "carlito" "fonts/carlito/Carlito-Regular.ttf" 400 BaseRendererBuilder$FontStyle/NORMAL)
+    (add-font-gsub-disabled builder doc "carlito" "fonts/carlito/Carlito-Bold.ttf" 700 BaseRendererBuilder$FontStyle/NORMAL)
+    (add-font-gsub-disabled builder doc "carlito" "fonts/carlito/Carlito-BoldItalic.ttf" 700 BaseRendererBuilder$FontStyle/ITALIC)
+    (add-font-gsub-disabled builder doc "carlito" "fonts/carlito/Carlito-Italic.ttf" 400 BaseRendererBuilder$FontStyle/ITALIC)
+    (add-font-gsub-disabled builder doc "carlito" "fonts/carlito/Carlito-Regular.ttf" 400 BaseRendererBuilder$FontStyle/NORMAL)
 
     (.useSVGDrawer builder (BatikSVGDrawer.))
 
