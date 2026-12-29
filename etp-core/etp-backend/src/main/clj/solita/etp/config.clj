@@ -54,7 +54,7 @@
 (defn http-server
   ([] (http-server {}))
   ([opts]
-   {:solita.etp/http-server (merge {:port     (env "HTTP_SERVER_PORT" 8080)
+   {:solita.etp/http-server (merge {:port     (Integer/parseInt (env "HTTP_SERVER_PORT" 8080))
                                     :max-body (* 1024 1024 50)
                                     :thread   20
                                     :ctx      {:db             (ig/ref :solita.etp/db)
