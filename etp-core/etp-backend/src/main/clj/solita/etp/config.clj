@@ -120,7 +120,7 @@
 (def laskutus-sftp-host (env "LASKUTUS_SFTP_HOST" "localhost"))
 (def laskutus-sftp-port (try
                           (Integer/parseInt (env "LASKUTUS_SFTP_PORT" "2222"))
-                          (catch java.lang.NumberFormatException e
+                          (catch java.lang.NumberFormatException _
                             nil)))
 (def laskutus-sftp-username (env "LASKUTUS_SFTP_USERNAME" "etp"))
 (def laskutus-sftp-password (env "LASKUTUS_SFTP_PASSWORD" "etp"))
