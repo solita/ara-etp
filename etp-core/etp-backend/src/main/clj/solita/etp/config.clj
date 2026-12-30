@@ -54,7 +54,7 @@
 (defn http-server
   ([] (http-server {}))
   ([opts]
-   {:solita.etp/http-server (merge {:port     (env "HTTP_SERVER_PORT" 8080)
+   {:solita.etp/http-server (merge {:port     (Integer/parseInt (env "HTTP_SERVER_PORT" "8080"))
                                     :max-body (* 1024 1024 50)
                                     :thread   20
                                     :ctx      {:db             (ig/ref :solita.etp/db)
@@ -120,7 +120,7 @@
 (def laskutus-sftp-host (env "LASKUTUS_SFTP_HOST" "localhost"))
 (def laskutus-sftp-port (try
                           (Integer/parseInt (env "LASKUTUS_SFTP_PORT" "2222"))
-                          (catch java.lang.NumberFormatException e
+                          (catch java.lang.NumberFormatException _
                             nil)))
 (def laskutus-sftp-username (env "LASKUTUS_SFTP_USERNAME" "etp"))
 (def laskutus-sftp-password (env "LASKUTUS_SFTP_PASSWORD" "etp"))
